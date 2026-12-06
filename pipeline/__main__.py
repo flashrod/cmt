@@ -15,12 +15,14 @@ from pipeline.config import (
     APPLICATIONS_CURRENT_FILENAME,
     APPLICATIONS_FILENAME,
     AREAS_FILENAME,
+    DRAFTS_FILENAME,
     EXPORT_DATE,
     REJECTED_FILENAME,
     RULE_CHECKS_FILENAME,
     SUPERSEDED_FILENAME,
 )
 from pipeline.dedupe import dedupe_applications
+from pipeline.drafting import draft_application
 from pipeline.loader import load_applications
 from pipeline.rules import CHECK_ORDER, AreasError, load_areas, run_rule_checks
 from pipeline.writer import write_csv_atomic, write_jsonl_atomic
@@ -62,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--offline",
         action="store_true",
-        help="make no model calls; drafting is added in a later stage",
+        help="use the keyword drafter; no model calls and no API key needed",
     )
     parser.add_argument(
         "--as-of",
@@ -72,6 +74,14 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     args = parser.parse_args(argv)
+
+    if not args.offline:
+        print(
+            "error: model drafting arrives in Stage 4; "
+            "re-run with --offline",
+            file=sys.stderr,
+        )
+        return 2
 
     if not args.input.is_dir():
         print(
@@ -115,9 +125,18 @@ def main(argv: list[str] | None = None) -> int:
 
     current, superseded = dedupe_applications(applications)
 
+    area_names = {
+        key: area.name for key, area in areas_config.areas.items()
+    }
+
+    checks_by_application = {}
     checks = []
     for application in current:
-        checks.extend(run_rule_checks(application, areas_config, args.as_of))
+        application_checks = run_rule_checks(
+            application, areas_config, args.as_of
+        )
+        checks_by_application[application.application_id] = application_checks
+        checks.extend(application_checks)
     checks.sort(
         key=lambda row: (
             row.application_id,
@@ -125,6 +144,16 @@ def main(argv: list[str] | None = None) -> int:
             CHECK_ORDER.get(row.check, 99),
         )
     )
+
+    drafts = [
+        draft_application(
+            application,
+            checks_by_application.get(application.application_id, []),
+            "offline",
+            area_names,
+        )
+        for application in current
+    ]
 
     rejected_rows = [
         {
@@ -172,15 +201,36 @@ def main(argv: list[str] | None = None) -> int:
             args.output / APPLICATIONS_CURRENT_FILENAME,
             records=[application.data for application in current],
         )
+        write_jsonl_atomic(
+            args.output / DRAFTS_FILENAME,
+            records=drafts,
+        )
     except OSError as exc:
         print(f"error: cannot write output: {exc}", file=sys.stderr)
         return 2
+
+    offline_count = sum(
+        1 for draft in drafts if draft["drafted_by"] == "offline"
+    )
+    llm_count = sum(1 for draft in drafts if draft["drafted_by"] == "llm")
+    fell_back = sum(
+        1
+        for draft in drafts
+        if any(
+            reason.startswith("drafting_error")
+            or reason == "llm_drafting_not_available"
+            for reason in draft["review_reasons"]
+        )
+    )
+    needs_review = sum(1 for draft in drafts if draft["needs_review"])
 
     total_lines = len(applications) + len(rejected)
     print(
         f"read {total_lines} lines; rejected {len(rejected)}; "
         f"superseded {len(superseded)}; current {len(current)}; "
-        f"rule checks {len(checks)}; as-of {args.as_of.isoformat()}",
+        f"rule checks {len(checks)}; drafts {len(drafts)}; "
+        f"offline {offline_count}; llm {llm_count}; fell back {fell_back}; "
+        f"needs review {needs_review}; as-of {args.as_of.isoformat()}",
         file=sys.stderr,
     )
     return 0
