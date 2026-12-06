@@ -64,6 +64,9 @@ python -m pipeline --input data --output output --verbose   # logs full prompts
 pytest
 ```
 
+# Start the review app (JSON API; the committed static UI arrives in Stage 6)
+python -m app --input data --output output --db decisions.db --port 5000
+
 Without `--offline` the CLI checks the three `LLM_*` variables first and exits
 with a clear message if any are missing. Every unusable model reply falls back
 to the offline draft and is flagged for review, so a run always finishes. A
