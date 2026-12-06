@@ -198,3 +198,23 @@ required for `decline`. Nothing in the UI is pre-selected.
   named.
 - Free-text availability notes are shown to staff but never parsed.
 - Single-user local SQLite; not a multi-user deployment.
+
+## Review app (Stage 5)
+
+- `app/server.py` creates the Flask app, imports the pipeline outputs into
+  SQLite once on startup, and serves the JSON API under `/api`. The committed
+  static UI arrives in Stage 6.
+- Derived data (applications, rule checks, drafts) is replaced on every
+  import. Decisions and history are in their own tables and are never read,
+  written or deleted by an import, so re-running the pipeline cannot lose a
+  reviewer's work.
+- `PUT /api/applications/<id>/decision` requires `decision` (`book_induction`,
+  `ask_more_info`, `decline`), `decided_by`, and a `version` for optimistic
+  concurrency (mismatch → 409). `decline` requires a non-empty `reason`.
+- Every save inserts an append-only row into `decision_history` in the same
+  transaction as the `decisions` update.
+- `GET /api/decisions.csv` prefixes cells starting with `=`, `+`, `-` or `@`
+  with a quote to protect against formula injection.
+- Unknown `/api/` paths return JSON 404; missing or empty output files produce
+  an import warning in `/api/meta`, not a crash.
+- The dev server binds to `127.0.0.1` by default.

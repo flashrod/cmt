@@ -168,3 +168,12 @@ of letting it grind for another hour and produce a worse output. The verified
 204-model/1-fallback run stayed committed, and the README says exactly that.
 The lesson: check the quota before promising a clean re-run, and treat a run
 that suddenly slows down as a signal, not as patience being tested.
+
+### 20. Stage 5: CSV column name mismatch between pipeline and importer
+
+The pipeline writes rule_checks.csv with a `check` column (per the spec in
+AGENTS.md §5), but my importer initially read `check_name` from that row and
+crashed with a KeyError on the first import test. Fixed by mapping
+`row["check"]` to the `check_name` database column in the importer, not by
+renaming the CSV (the CSV format is fixed by the spec). Caught by the import
+test before any manual checking.

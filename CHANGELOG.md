@@ -38,6 +38,21 @@ stage tags rather than strict semantic versions.
 - The CLI no longer requires `--offline`; it requires the three `LLM_*`
   variables when `--offline` is absent.
 
+### Added (Stage 5: review backend)
+
+- `app/db.py`: SQLite schema with derived tables (`applications`, `rule_checks`,
+  `drafts`) and staff tables (`decisions`, `decision_history`); imports never
+  touch decisions, and history is append-only.
+- `app/importer.py`: replaces derived tables from pipeline outputs, skipping
+  unusable lines with warnings instead of crashing.
+- `app/api.py`: JSON API under `/api` — `meta`, `areas`, `applications`
+  (list with filters/search/sort/pagination), `applications/<id>` detail,
+  `applications/<id>/decision` (PUT with version conflict → 409, decline
+  requires a reason), and `decisions.csv` with formula-injection protection.
+- `app/server.py` and `app/__main__.py`: `python -m app --input --output
+  --db --port`, importing on startup and binding to 127.0.0.1.
+- `tests/test_api.py`: 16 tests for the importer and all API endpoints.
+
 ## [v0.1] - 2026-12-06
 
 First working release: validation, repeat-applicant handling, code-only rule
