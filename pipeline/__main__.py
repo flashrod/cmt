@@ -1,16 +1,23 @@
 """Command-line entry point for the Brasswork pipeline.
 
-Stage 2 validates lines, groups repeat applicants and runs the code-only rule
-checks. Drafting is added in Stage 3 with the same command shape.
+One run validates every line, keeps the latest submission per person, runs the
+code-only rule checks, and asks a drafter for one note per current application.
+`--offline` uses the deterministic keyword drafter; without it the model is
+called, and each unusable reply falls back to the offline draft.
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from typing import Any
 
+from pipeline import draft_llm
 from pipeline.config import (
     APPLICATIONS_CURRENT_FILENAME,
     APPLICATIONS_FILENAME,
@@ -27,6 +34,9 @@ from pipeline.loader import load_applications
 from pipeline.rules import CHECK_ORDER, AreasError, load_areas, run_rule_checks
 from pipeline.writer import write_csv_atomic, write_jsonl_atomic
 
+MAX_WORKERS = 8
+PROGRESS_EVERY = 10
+
 
 def _parse_date(value: str) -> date:
     """Parse an ISO date for --as-of, returning argparse-friendly errors."""
@@ -39,6 +49,76 @@ def _parse_date(value: str) -> date:
         ) from exc
 
 
+def _parse_workers(value: str) -> int:
+    """Parse --workers, rejecting anything outside the safe range."""
+
+    try:
+        workers = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(
+            f"expected an integer, got {value!r}"
+        ) from exc
+    if not 1 <= workers <= MAX_WORKERS:
+        raise argparse.ArgumentTypeError(
+            f"workers must be between 1 and {MAX_WORKERS}"
+        )
+    return workers
+
+
+def _draft_all(
+    applications: list[Any],
+    checks_by_application: dict[str, list[Any]],
+    mode: str,
+    area_names: dict[str, str],
+    workers: int,
+    config: draft_llm.LLMConfig | None,
+) -> list[dict[str, Any]]:
+    """Draft every application in input order, logging progress to stderr.
+
+    A worker pool is optional. With more than one worker a short pause is added
+    before each call so free-tier endpoints are not hammered.
+    """
+
+    total = len(applications)
+    drafts: list[dict[str, Any] | None] = [None] * total
+    lock = threading.Lock()
+    done = 0
+    started = time.monotonic()
+
+    def work(index: int) -> None:
+        """Draft one application and record the progress."""
+
+        nonlocal done
+        application = applications[index]
+        if mode == "llm" and workers > 1:
+            time.sleep(draft_llm.REQUEST_DELAY_SECONDS)
+        draft = draft_application(
+            application,
+            checks_by_application.get(application.application_id, []),
+            mode,
+            area_names,
+            config,
+        )
+        with lock:
+            drafts[index] = draft
+            done += 1
+            if done % PROGRESS_EVERY == 0 or done == total:
+                elapsed = time.monotonic() - started
+                print(
+                    f"draft {done}/{total} in {elapsed:.1f}s",
+                    file=sys.stderr,
+                )
+
+    if workers <= 1:
+        for index in range(total):
+            work(index)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(work, range(total)))
+
+    return [draft for draft in drafts if draft is not None]
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the pipeline CLI and return a process exit code."""
 
@@ -46,7 +126,8 @@ def main(argv: list[str] | None = None) -> int:
         prog="python -m pipeline",
         description=(
             "Validate applications, keep the latest submission per person, "
-            "and run the code-only rule checks."
+            "run the code-only rule checks, and draft one note per current "
+            "application."
         ),
     )
     parser.add_argument(
@@ -72,16 +153,32 @@ def main(argv: list[str] | None = None) -> int:
         default=EXPORT_DATE,
         help="reference date for age and induction rules (YYYY-MM-DD)",
     )
+    parser.add_argument(
+        "--workers",
+        type=_parse_workers,
+        default=1,
+        help=f"parallel model calls, 1 to {MAX_WORKERS} (default 1)",
+    )
+    parser.add_argument(
+        "--verbose",
+        action="store_true",
+        help="log full prompts; off by default because they contain applicant text",
+    )
 
     args = parser.parse_args(argv)
 
-    if not args.offline:
-        print(
-            "error: model drafting arrives in Stage 4; "
-            "re-run with --offline",
-            file=sys.stderr,
-        )
-        return 2
+    # Check the model settings before reading any data, so a missing key fails
+    # fast instead of halfway through a long run.
+    llm_config: draft_llm.LLMConfig | None = None
+    mode = "offline" if args.offline else "llm"
+    if mode == "llm":
+        try:
+            llm_config = draft_llm.load_llm_config()
+        except draft_llm.LLMConfigError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
+    draft_llm.log_prompts = args.verbose
 
     if not args.input.is_dir():
         print(
@@ -145,15 +242,14 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
 
-    drafts = [
-        draft_application(
-            application,
-            checks_by_application.get(application.application_id, []),
-            "offline",
-            area_names,
-        )
-        for application in current
-    ]
+    drafts = _draft_all(
+        current,
+        checks_by_application,
+        mode,
+        area_names,
+        args.workers,
+        llm_config,
+    )
 
     rejected_rows = [
         {
@@ -218,11 +314,12 @@ def main(argv: list[str] | None = None) -> int:
         for draft in drafts
         if any(
             reason.startswith("drafting_error")
-            or reason == "llm_drafting_not_available"
+            or reason.startswith("llm_")
             for reason in draft["review_reasons"]
         )
     )
     needs_review = sum(1 for draft in drafts if draft["needs_review"])
+    retries = draft_llm.STATS["retries"] if mode == "llm" else 0
 
     total_lines = len(applications) + len(rejected)
     print(
@@ -230,7 +327,8 @@ def main(argv: list[str] | None = None) -> int:
         f"superseded {len(superseded)}; current {len(current)}; "
         f"rule checks {len(checks)}; drafts {len(drafts)}; "
         f"offline {offline_count}; llm {llm_count}; fell back {fell_back}; "
-        f"needs review {needs_review}; as-of {args.as_of.isoformat()}",
+        f"retries {retries}; needs review {needs_review}; "
+        f"as-of {args.as_of.isoformat()}",
         file=sys.stderr,
     )
     return 0
