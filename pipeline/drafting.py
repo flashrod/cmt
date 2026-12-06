@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from pipeline.draft_llm import LLMConfig, build_llm_draft
 from pipeline.draft_offline import build_offline_draft
 from pipeline.draft_validate import finalise_draft
 from pipeline.loader import Application
@@ -20,11 +21,13 @@ def draft_application(
     checks: list[RuleCheck],
     mode: str,
     area_names: dict[str, str] | None = None,
+    config: LLMConfig | None = None,
 ) -> dict[str, Any]:
     """Return one validated draft in `offline` or `llm` mode.
 
     `area_names` maps normalised area ids to display names from areas.json. It
-    only affects wording; it never changes a rule result.
+    only affects wording; it never changes a rule result. `config` is optional
+    and lets a caller reuse one resolved connection setting for many drafts.
     """
 
     if mode not in ("offline", "llm"):
@@ -32,31 +35,57 @@ def draft_application(
 
     try:
         if mode == "offline":
-            raw = build_offline_draft(application, checks, area_names)
-            return finalise_draft(
-                raw,
-                application,
-                checks,
-                drafted_by="offline",
-                model="",
-                area_names=area_names,
-            )
-
-        # Stage 4 replaces this branch with the real model call. Until then the
-        # honest behaviour is an offline draft that says the model was not used.
-        raw = build_offline_draft(application, checks, area_names)
-        draft = finalise_draft(
-            raw,
-            application,
-            checks,
-            drafted_by="offline",
-            model="",
-            area_names=area_names,
-        )
-        _append_reason(draft, "llm_drafting_not_available")
-        return draft
+            return _offline_draft(application, checks, area_names)
+        return _llm_draft(application, checks, area_names, config)
     except Exception as exc:  # one bad application must not stop the run
         return _error_draft(application, exc)
+
+
+def _offline_draft(
+    application: Application,
+    checks: list[RuleCheck],
+    area_names: dict[str, str] | None,
+) -> dict[str, Any]:
+    """Draft with the deterministic keyword drafter and validate it."""
+
+    raw = build_offline_draft(application, checks, area_names)
+    return finalise_draft(
+        raw,
+        application,
+        checks,
+        drafted_by="offline",
+        model="",
+        area_names=area_names,
+    )
+
+
+def _llm_draft(
+    application: Application,
+    checks: list[RuleCheck],
+    area_names: dict[str, str] | None,
+    config: LLMConfig | None,
+) -> dict[str, Any]:
+    """Draft with the model, falling back to offline when output is unusable.
+
+    The fallback keeps the run alive and says so in `review_reasons`. The
+    `drafted_by` field then reads `offline`, so a fallback is never presented
+    as model output.
+    """
+
+    result = build_llm_draft(application, checks, area_names, config)
+    if result.draft is None:
+        draft = _offline_draft(application, checks, area_names)
+        _append_reason(draft, result.reason or "llm_unusable_output")
+        return draft
+
+    return finalise_draft(
+        result.draft,
+        application,
+        checks,
+        drafted_by="llm",
+        model=result.model,
+        area_names=area_names,
+    )
 
 
 def _append_reason(draft: dict[str, Any], reason: str) -> None:
