@@ -188,6 +188,23 @@ def test_load_config_reads_env_and_trims_trailing_slash(
     assert config.model == "test-model"
 
 
+def test_very_long_field_is_capped_before_sending() -> None:
+    application = make_application(experience="LED " * 5000)
+
+    _, user = build_prompt(application, [])
+
+    assert "[text truncated for length]" in user
+    assert len(user) < 12_000
+
+
+def test_normal_field_is_not_marked_as_truncated() -> None:
+    application = make_application()
+
+    _, user = build_prompt(application, [])
+
+    assert "[text truncated for length]" not in user
+
+
 def test_system_prompt_forbids_concerns_about_sensitive_traits() -> None:
     application = make_application()
 
