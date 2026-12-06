@@ -28,6 +28,7 @@ from pipeline.loader import Application
 from pipeline.rules import RuleCheck
 
 DEFAULT_TIMEOUT_SECONDS = 60
+MAX_FIELD_CHARS = 4000
 MAX_TOKENS = 600
 MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 1.0
@@ -514,17 +515,23 @@ def _user_prompt(
 
 
 def _safe_text(value: object) -> str:
-    """Return field text with the delimiter markers removed.
+    """Return field text, with markers removed and a length cap applied.
 
-    Without this, applicant text could close the untrusted block early and
-    have the remainder read as instructions.
+    Removing the markers stops applicant text from closing the untrusted block
+    early. The cap stops a very long or repetitive field from using the whole
+    token budget: one 50,000-character field made the model degenerate into
+    repeated keywords and return truncated JSON.
     """
 
     if not isinstance(value, str):
         return ""
-    return value.replace(TEXT_START, "[marker removed]").replace(
+
+    text = value.replace(TEXT_START, "[marker removed]").replace(
         TEXT_END, "[marker removed]"
     )
+    if len(text) > MAX_FIELD_CHARS:
+        text = text[:MAX_FIELD_CHARS] + "\n[text truncated for length]"
+    return text
 
 
 def _strip_think(text: str) -> str:
