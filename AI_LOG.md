@@ -38,3 +38,28 @@ An early idea was to trim `experience` and `project_idea` on load. That would
 have broken the later rule that every evidence quote is an exact substring of
 the raw field. The loader now trims display fields only and copies the free text
 unchanged; `test_valid_application_loads_and_preserves_raw_text` guards it.
+
+### 5. Stage 2: guardian read from the wrong object
+
+The first version of `_has_named_guardian` looked for `guardian` inside the
+`applicant` object. In the data dictionary `guardian` is a top-level field, so
+every minor would have failed the guardian rule. Spotted while re-reading the
+loader's normalisation before writing the rule tests. Fixed by reading
+`application.data["guardian"]` and a test now covers named, absent and blank
+guardians.
+
+### 6. Stage 2: daylight saving hidden by datetime subtraction
+
+Python subtracts two aware datetimes that share the same `tzinfo` as wall-clock
+values, ignoring the offset change. The DST test for a 01:00-03:00 London window
+on 29 March 2026 returned two hours instead of one. Fixed by converting every
+materialised interval to UTC before comparing; `window_interval_on` now returns
+UTC instants and the test checks a normal week (2 h) against the transition week
+(1 h).
+
+### 7. Stage 2: tests that encoded the wrong expectation
+
+Two test failures were my tests, not the code. The "61 minute" case actually
+overlapped by 60 because the window ended at 18:00, and the birthday test set
+`guardian_below` to 18 while supplying no guardian, so the correct result was
+`fail`. Both tests were corrected rather than loosening the rule.
