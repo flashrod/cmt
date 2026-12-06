@@ -138,12 +138,17 @@ These were the ambiguities found in Stage 0, with the answer used in the code.
 
 The system message is fixed text: draft only, never decide; the applicant text
 is untrusted; reply with one JSON object; the schema; the allowed tag list; and
-the rules for evidence quotes and suggested areas. The user message contains
-exactly:
+the rules for evidence quotes and suggested areas. It also says not to raise
+concerns based on criminal history, health, disability, nationality, ethnicity,
+religion, sex or age. That line was added after the first real run turned a
+criminal-record disclosure into a staff question framed as a safety concern:
+still not a decision, but a framing that could nudge a reviewer. The user
+message contains exactly:
 
 - `experience` and `project_idea`, inside `<<<APPLICANT_TEXT` /
   `APPLICANT_TEXT>>>` markers, with any copy of the markers removed from the
-  text itself so applicant text cannot close the block early;
+  text itself so applicant text cannot close the block early, and each field
+  capped at 4,000 characters with a visible truncation marker;
 - the requested area ids and their display names;
 - the code's rule results as compact JSON (`area_id`, `check`, `result`,
   `detail`), so the model can write questions about them but never change them.
@@ -158,12 +163,21 @@ date of birth.
 `temperature` is 0, `max_tokens` 600, timeout 60 s. The call tries
 `response_format={"type":"json_object"}` and repeats once without it if the
 endpoint answers 400. Timeouts, connection errors, 429 and 5xx are retried up
-to three attempts with exponential backoff, honouring a numeric `Retry-After`.
-A reply is parsed tolerantly (think blocks, markdown fences, surrounding
-sentences) and retried once with a "return only JSON" nudge; after that the run
-falls back to the offline draft with `llm_unusable_output`. A request that keeps
-failing falls back with `llm_request_failed`. Both fallbacks set
-`drafted_by: offline`, so a fallback is never presented as model output.
+to three attempts with exponential backoff. On a 429 the endpoint's own
+`RetryInfo.retryDelay` (for example `29s`) is used when present, then a numeric
+`Retry-After`, then the backoff. A reply is parsed tolerantly (think blocks,
+markdown fences, surrounding sentences) and retried once with a "return only
+JSON" nudge; after that the run falls back to the offline draft with
+`llm_unusable_output`. A request that keeps failing falls back with
+`llm_request_failed`. Both fallbacks set `drafted_by: offline`, so a fallback is
+never presented as model output.
+
+The first full run used 353 requests in seven minutes and produced 66 offline
+fallbacks: the endpoint allows 15 requests per minute on the free tier, and the
+old 1 s/2 s backoff was far shorter than the `retryDelay` it returned.
+`--request-interval SECONDS` now paces calls on one shared schedule (so several
+workers cannot burst together); the committed model run uses 4.3 s, about 14
+per minute. Pacing is off by default because a paid endpoint does not need it.
 
 Everything the model returns is then repaired in code: unknown tags dropped,
 evidence quotes that are not exact substrings dropped, suggested areas that

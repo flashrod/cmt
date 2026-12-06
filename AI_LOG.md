@@ -123,3 +123,48 @@ The worker pool paused before every call to be kind to free tiers, but the
 pause also ran in offline mode when `--workers 2` was passed. Caught while
 reading `_draft_all` after the tests passed; the pause is now limited to model
 mode.
+
+### 16. Stage 4: the first full model run failed on a third of the data
+
+The first run over all 205 applications produced 139 model drafts and 66
+offline fallbacks, with 148 retries, in seven minutes. I nearly accepted it as
+"the model is flaky". Reading a 429 body showed the truth: a free-tier limit of
+15 requests per minute and a `retryDelay` of about 29 seconds, while our
+backoff waited 1 s then 2 s. Two fixes: read `RetryInfo.retryDelay` from the
+body, and add `--request-interval` on a shared schedule so calls cannot burst.
+The lesson is that the endpoint had been telling us exactly what to do and the
+code was not listening.
+
+### 17. Stage 4: the model turned a criminal record into a "safety concern"
+
+In the three-application check, one applicant's free text mentioned a criminal
+record from 2018. The model added the staff question "Does the applicant's
+criminal record present any safety or policy concerns for makerspace access?"
+No decision was made, but the framing invites a decline and the brief says the
+model must not decide. This was my prompt's fault, not the model's: it said
+"never decide" but nothing about sensitive traits. I asked the user, who agreed
+to a guardrail line in the system prompt. The detail still appears in an exact
+evidence quote, which is factual and for the reviewer.
+
+### 18. Stage 4: 50,000 characters of keyword spam broke the JSON
+
+One application has a 50,000-character `project_idea` made of repeated LED
+keywords. The model answered with "LED LED LED ..." until it hit the 600-token
+cap, so the reply was truncated JSON and the run fell back to the offline
+draft. That fallback was correct behaviour, and it is how the problem was
+noticed: one offline draft among 204. Sending a whole field was the mistake.
+Each field is now capped at 4,000 characters with a visible truncation marker;
+the same application then drafted normally with a 5,941-character prompt. Only
+two of the 205 applications are affected, and both are still drafted by the
+model.
+
+### 19. Stage 4: the second full run ran into the daily quota
+
+After fixing the cap I started a second full run to make the committed output
+reflect the new code. It reached 130 of 205 in eighteen minutes, then spent
+eight minutes on ten applications: the free tier was out of quota, and every
+call was waiting out a `retryDelay` before falling back. I stopped it instead
+of letting it grind for another hour and produce a worse output. The verified
+204-model/1-fallback run stayed committed, and the README says exactly that.
+The lesson: check the quota before promising a clean re-run, and treat a run
+that suddenly slows down as a signal, not as patience being tested.
