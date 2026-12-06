@@ -1,0 +1,7 @@
+# Runtime
+Flask>=3.0,<4
+python-dotenv>=1.0,<2
+requests>=2.31,<3
+
+# Tests
+pytest>=8.0,<9

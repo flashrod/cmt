@@ -1,0 +1,5 @@
+line_number,application_id,reason
+38,APP-99744,missing_contact: applicant.email and applicant.phone are blank or missing
+70,APP-41327,duplicate_application_id: first seen on line 32
+116,APP-99745,missing_requested_areas: requested_areas has no usable area ids
+156,,invalid_json: Expecting property name enclosed in double quotes at column 351
