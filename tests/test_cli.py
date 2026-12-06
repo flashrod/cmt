@@ -161,7 +161,7 @@ def test_missing_applications_file_writes_header_only(
     write_input(input_dir, [], make_areas())
 
     exit_code = main(
-        ["--input", str(input_dir), "--output", str(output_dir)]
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
     )
 
     assert exit_code == 0
@@ -169,6 +169,18 @@ def test_missing_applications_file_writes_header_only(
     assert read_csv(output_dir / "superseded.csv") == []
     assert read_csv(output_dir / "rule_checks.csv") == []
     assert read_jsonl(output_dir / "applications_current.jsonl") == []
+    assert read_jsonl(output_dir / "drafts.jsonl") == []
+
+
+def test_cli_refuses_model_mode_until_it_exists(tmp_path: Path) -> None:
+    input_dir = tmp_path / "input"
+    output_dir = tmp_path / "output"
+    write_input(input_dir, [make_application()], make_areas())
+
+    exit_code = main(["--input", str(input_dir), "--output", str(output_dir)])
+
+    assert exit_code == 2
+    assert not (output_dir / "drafts.jsonl").exists()
 
 
 def test_missing_areas_file_is_a_clear_error(tmp_path: Path) -> None:
@@ -177,7 +189,7 @@ def test_missing_areas_file_is_a_clear_error(tmp_path: Path) -> None:
     write_input(input_dir, [make_application()], areas=None)
 
     exit_code = main(
-        ["--input", str(input_dir), "--output", str(output_dir)]
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
     )
 
     assert exit_code == 2
@@ -210,7 +222,7 @@ def test_cli_supersedes_an_older_submission(tmp_path: Path) -> None:
     write_input(input_dir, [older, newer], make_areas())
 
     exit_code = main(
-        ["--input", str(input_dir), "--output", str(output_dir)]
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
     )
 
     assert exit_code == 0
@@ -237,7 +249,7 @@ def test_closed_area_writes_only_the_area_open_row(tmp_path: Path) -> None:
     )
 
     exit_code = main(
-        ["--input", str(input_dir), "--output", str(output_dir)]
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
     )
 
     assert exit_code == 0
@@ -253,7 +265,7 @@ def test_open_area_writes_four_checks_in_order(tmp_path: Path) -> None:
     write_input(input_dir, [make_application()], make_areas())
 
     exit_code = main(
-        ["--input", str(input_dir), "--output", str(output_dir)]
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
     )
 
     assert exit_code == 0
@@ -276,7 +288,7 @@ def test_unknown_area_writes_one_unclear_row(tmp_path: Path) -> None:
     write_input(input_dir, [application], make_areas())
 
     exit_code = main(
-        ["--input", str(input_dir), "--output", str(output_dir)]
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
     )
 
     assert exit_code == 0
@@ -284,3 +296,55 @@ def test_unknown_area_writes_one_unclear_row(tmp_path: Path) -> None:
     assert len(rows) == 1
     assert rows[0]["result"] == "unclear"
     assert rows[0]["detail"] == "unknown area id"
+
+
+def test_cli_writes_one_draft_per_current_application(tmp_path: Path) -> None:
+    input_dir = tmp_path / "input"
+    output_dir = tmp_path / "output"
+    write_input(input_dir, [make_application()], make_areas())
+
+    exit_code = main(
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
+    )
+
+    assert exit_code == 0
+    drafts = read_jsonl(output_dir / "drafts.jsonl")
+    assert len(drafts) == 1
+    draft = drafts[0]
+    assert set(draft) == {
+        "application_id",
+        "tags",
+        "summary",
+        "suggested_areas",
+        "evidence",
+        "questions_for_staff",
+        "needs_review",
+        "review_reasons",
+        "drafted_by",
+        "model",
+    }
+    assert draft["application_id"] == "APP-1"
+    assert draft["drafted_by"] == "offline"
+    assert draft["model"] == ""
+    assert isinstance(draft["needs_review"], bool)
+    for item in draft["evidence"]:
+        current = read_jsonl(output_dir / "applications_current.jsonl")[0]
+        assert item["quote"] in current[item["field"]]
+
+
+def test_cli_draft_is_flagged_when_a_rule_fails(tmp_path: Path) -> None:
+    input_dir = tmp_path / "input"
+    output_dir = tmp_path / "output"
+
+    application = make_application()
+    application["inductions"] = []
+    write_input(input_dir, [application], make_areas())
+
+    exit_code = main(
+        ["--input", str(input_dir), "--output", str(output_dir), "--offline"]
+    )
+
+    assert exit_code == 0
+    draft = read_jsonl(output_dir / "drafts.jsonl")[0]
+    assert draft["needs_review"] is True
+    assert "rule fail: elec/induction" in draft["review_reasons"]

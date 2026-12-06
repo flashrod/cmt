@@ -14,8 +14,13 @@ with a stable code.
 
 Stage 2 groups the valid applications by person, keeps the latest submission,
 and runs four deterministic checks per open area. Rule results come only from
-`pipeline/rules.py`; no model is involved. Later stages add drafting and a
-review app on top of the same loader and rule output.
+`pipeline/rules.py`; no model is involved.
+
+Stage 3 adds a deterministic offline drafter. It proposes tags from whole-word
+keyword matches, copies evidence from the raw text, writes a factual template
+summary, and turns failing or unclear checks into questions for staff. A shared
+validator then enforces the schema and the `needs_review` floor. Later stages
+add model drafting and a review app on top of the same output.
 
 ## Decisions
 
@@ -101,6 +106,33 @@ These were the ambiguities found in Stage 0, with the answer used in the code.
 - Invalid individual windows are skipped and the count is reported in the
   detail. No valid windows, a missing time zone or an invalid IANA name gives
   `unclear`; free-text availability notes are never parsed.
+
+### Stage 3 offline drafting details
+
+- Tags come from whole-word, case-insensitive keyword lists per tag. A keyword
+  preceded by a negation (`not`, `no`, `never`, `don't`, `without`) is ignored,
+  and a keyword before a contrast such as `only want to` is ignored. Without
+  that, "I don't want to do woodwork" and "software is my day job, but here I
+  only want to weld" would add the wrong tag.
+- Requested areas are a weaker fallback: only when the text produces no tags at
+  all does the drafter map requested areas to tags. New area ids simply add no
+  fallback tag.
+- The summary is two fixed sentences filled with the requested area names and
+  the matched tags; it invents no facts. Decision language is removed, and the
+  summary is capped at two sentences and 300 characters.
+- Evidence quotes are the sentence containing a matched keyword, copied exactly
+  from `experience` or `project_idea`. If that sentence exceeds 200 characters,
+  a 200-character window around the match is used. At most three quotes.
+- Suggested areas are limited to requested areas that have keyword evidence.
+- Questions come from `fail` and `unclear` rule results, not from the model.
+- `needs_review` is set by code when any check fails or is unclear, the two
+  free-text fields total fewer than 40 non-whitespace characters, no tag could
+  be assigned, a guardian is required, an unknown area was requested, or a
+  paper-channel record has sparse text. The drafter can add reasons but cannot
+  clear the flag. On the provided data 162 of 205 current applications are
+  flagged, almost entirely because inductions are missing.
+- `--offline` is the only mode until Stage 4. Asking for model mode without the
+  flag exits with a clear message; it never silently pretends a model ran.
 
 ## What is sent to the model (Stage 4)
 
