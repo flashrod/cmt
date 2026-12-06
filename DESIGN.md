@@ -136,12 +136,40 @@ These were the ambiguities found in Stage 0, with the answer used in the code.
 
 ## What is sent to the model (Stage 4)
 
-Nothing yet. When drafting is added, the model will receive only the
-`experience` and `project_idea` text, requested area ids and names, the code's
-rule results, and the allowed tag list. Name, email, phone, date of birth,
-stated age, guardian, emergency contact, availability notes and application id
-are deliberately excluded: data minimisation for a mostly-minor applicant pool,
-none of it helps tagging, and it removes a route for bias or leakage.
+The system message is fixed text: draft only, never decide; the applicant text
+is untrusted; reply with one JSON object; the schema; the allowed tag list; and
+the rules for evidence quotes and suggested areas. The user message contains
+exactly:
+
+- `experience` and `project_idea`, inside `<<<APPLICANT_TEXT` /
+  `APPLICANT_TEXT>>>` markers, with any copy of the markers removed from the
+  text itself so applicant text cannot close the block early;
+- the requested area ids and their display names;
+- the code's rule results as compact JSON (`area_id`, `check`, `result`,
+  `detail`), so the model can write questions about them but never change them.
+
+Not sent: name, email, phone, date of birth, stated age, guardian, emergency
+contact, availability notes, and application id. The id is attached after the
+call. Reasons: data minimisation for a largely minor applicant pool, none of it
+helps tagging, and it removes a route for bias or leakage. Age appears only
+inside an `age` rule detail (`age 15 on 2026-12-01; min_age 16`), never as a
+date of birth.
+
+`temperature` is 0, `max_tokens` 600, timeout 60 s. The call tries
+`response_format={"type":"json_object"}` and repeats once without it if the
+endpoint answers 400. Timeouts, connection errors, 429 and 5xx are retried up
+to three attempts with exponential backoff, honouring a numeric `Retry-After`.
+A reply is parsed tolerantly (think blocks, markdown fences, surrounding
+sentences) and retried once with a "return only JSON" nudge; after that the run
+falls back to the offline draft with `llm_unusable_output`. A request that keeps
+failing falls back with `llm_request_failed`. Both fallbacks set
+`drafted_by: offline`, so a fallback is never presented as model output.
+
+Everything the model returns is then repaired in code: unknown tags dropped,
+evidence quotes that are not exact substrings dropped, suggested areas that
+were not requested dropped, decision sentences removed from the summary. Any
+such repair sets `model_output_repaired` and flags the draft. The model can add
+review reasons but can never clear the ones code sets.
 
 ## What is left to a person
 
