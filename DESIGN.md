@@ -203,7 +203,7 @@ required for `decline`. Nothing in the UI is pre-selected.
 
 - `app/server.py` creates the Flask app, imports the pipeline outputs into
   SQLite once on startup, and serves the JSON API under `/api`. The committed
-  static UI arrives in Stage 6.
+  static UI is served from `app/static_ui/` (built in Stage 6).
 - Derived data (applications, rule checks, drafts) is replaced on every
   import. Decisions and history are in their own tables and are never read,
   written or deleted by an import, so re-running the pipeline cannot lose a
@@ -246,3 +246,37 @@ required for `decline`. Nothing in the UI is pre-selected.
   reviewer name field. Saving appends to `decision_history` and shows the
   change (who, when, from what to what).
 - No decision is pre-selected or pre-filled from the draft or rule results.
+
+## Evaluation (Stage 7)
+
+- `eval/run_eval.py` runs `pipeline.drafting.draft_application` on every item
+  in `data/labelled_sample.jsonl` and writes `output/eval.md`. Every number is
+  computed by the script; nothing is hand-typed.
+- Sections: tag match (micro precision/recall/F1, per-tag metrics, exact-set
+  match, average Jaccard), needs-a-person flag (accuracy, precision, recall,
+  F1, 2x2 confusion matrix, share flagged, trivial "always flag" baseline),
+  errors (mismatched cases sorted by severity), stability (cross-run tag
+  Jaccard, share of apps whose tags changed, flag agreement), speed
+  (mean/median/p95/min/max seconds per draft, retries), and an offline vs LLM
+  comparison when both modes ran.
+- The labelled sample carries experience, project_idea and labels only; the
+  drafting step receives those two fields plus empty requested areas and rule
+  results, so no label leaks into drafting and no personal contact data is sent
+  to the model.
+
+## Evaluation (Stage 7)
+
+- `eval/run_eval.py` runs `pipeline.drafting.draft_application` on every item
+  in `data/labelled_sample.jsonl` and writes `output/eval.md`. Every number is
+  computed by the script; nothing is hand-typed.
+- Sections: tag match (micro precision/recall/F1, per-tag metrics, exact-set
+  match, average Jaccard), needs-a-person flag (accuracy, precision, recall,
+  F1, 2x2 confusion matrix, share flagged, trivial "always flag" baseline),
+  errors (mismatched cases sorted by severity), stability (cross-run tag
+  Jaccard, share of apps whose tags changed, flag agreement), speed
+  (mean/median/p95/min/max seconds per draft, retries), and an offline vs LLM
+  comparison when both modes ran.
+- The labelled sample carries experience, project_idea and labels only; the
+  drafting step receives those two fields plus empty requested areas and rule
+  results, so no label leaks into drafting and no personal contact data is sent
+  to the model.
