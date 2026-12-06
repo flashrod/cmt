@@ -63,3 +63,33 @@ Two test failures were my tests, not the code. The "61 minute" case actually
 overlapped by 60 because the window ended at 18:00, and the birthday test set
 `guardian_below` to 18 while supplying no guardian, so the correct result was
 `fail`. Both tests were corrected rather than loosening the rule.
+
+### 8. Stage 3: the offline drafter believed negations
+
+The first keyword pass tagged "I don't want to do woodwork at all" as
+woodworking and "software is my day job, but here I only want to weld" as
+software. The sample contains both traps. Fixed with a small relevance check:
+a keyword preceded by a negation is ignored, and a keyword before "only want
+to" in the same sentence is ignored. Tests cover both sentences.
+
+### 9. Stage 3: summary cleaning left broken grammar
+
+Removing only the decision verb from "We should approve this applicant" left
+"We should this applicant." The validator now drops any sentence containing
+decision language and falls back to a factual template if nothing remains.
+
+### 10. Stage 3: a test forgot the requested-area fallback
+
+The empty-text test expected `no_tags_assigned` while requesting ELEC, but the
+requested-area fallback correctly supplied the electronics tag. The test was
+changed to request an unmapped area. This was a useful reminder that the
+fallback is deliberately weaker, not invisible.
+
+### 11. Stage 3: sample score is not a tuning target
+
+A quick check of the offline drafter on the 30-item labelled sample gave 28
+exact tag sets and micro F1 0.977. The two misses are "repair old radios"
+(expected electronics and metalwork, with no repair tag) and "restore old
+wooden furniture" (expected woodworking only). The labels are inconsistent on
+the word "repair", and the sample is small. I did not add exceptions for these
+two items; the Stage 7 report will show the counts and the noise.
