@@ -74,7 +74,7 @@ Tags and the needs_review flag are compared across runs. Average pairwise tag Ja
 - p95 seconds per draft: 0.000
 - Min seconds per draft: 0.000
 - Max seconds per draft: 0.002
-- Total time: 0.030s
+- Total time: 0.027s
 
 ### Errors
 
