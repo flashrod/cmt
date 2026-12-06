@@ -218,3 +218,31 @@ required for `decline`. Nothing in the UI is pre-selected.
 - Unknown `/api/` paths return JSON 404; missing or empty output files produce
   an import warning in `/api/meta`, not a crash.
 - The dev server binds to `127.0.0.1` by default.
+
+## Review UI (Stage 6)
+
+- `frontend/` is a Next.js 16 app (TypeScript, Tailwind v4, shadcn/ui on Base
+  UI) statically exported with `output: "export"` and `trailingSlash: true`.
+  The built export is committed to `app/static_ui/` and served by Flask; no
+  Node is needed at runtime. Rebuild with `scripts/build_ui.sh` (`npm ci &&
+  npm run build`, then copy `out/` to `app/static_ui/`).
+- Static export cannot do runtime dynamic routes, so the detail page is a
+  query-string page: `/application/?id=APP-123`, fetching data client-side
+  from the Flask API.
+- `/application/` shows the list page with filters (area, needs review,
+  decision status, rule result), text search, sort, pagination, and a
+  decisions.csv export.
+- `/application/?id=<id>` shows the detail page with three clearly separated
+  sections:
+  1. **Application** — all fields including availability notes, rendered as
+     plain text (React escapes by default; line breaks preserved with CSS).
+  2. **Rule results** — a table per area with pass/fail/unclear badges
+     (color plus icon plus text) and the detail strings.
+  3. **AI draft** — a bordered panel labelled "AI draft — not a decision",
+     showing `drafted_by` and `model`, tags, summary, suggested areas,
+     evidence quotes, questions for staff, and review reasons.
+- The decision form has three radio options with no default selected, a
+  required reason for decline (inline validation), an optional note, and a
+  reviewer name field. Saving appends to `decision_history` and shows the
+  change (who, when, from what to what).
+- No decision is pre-selected or pre-filled from the draft or rule results.

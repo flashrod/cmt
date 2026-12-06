@@ -64,8 +64,26 @@ python -m pipeline --input data --output output --verbose   # logs full prompts
 pytest
 ```
 
-# Start the review app (JSON API; the committed static UI arrives in Stage 6)
+# Rebuild the static UI (requires Node)
+
+```
+cd frontend && npm ci && npm run build
+cp -r out/. ../app/static_ui/
+```
+
+Or use the provided script:
+
+```
+./scripts/build_ui.sh
+```
+
+# Start the review app (JSON API + committed static UI; no Node needed)
+
+```
 python -m app --input data --output output --db decisions.db --port 5000
+```
+
+Then open `http://127.0.0.1:5000/application/` in your browser.
 
 Without `--offline` the CLI checks the three `LLM_*` variables first and exits
 with a clear message if any are missing. Every unusable model reply falls back

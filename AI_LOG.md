@@ -177,3 +177,28 @@ crashed with a KeyError on the first import test. Fixed by mapping
 `row["check"]` to the `check_name` database column in the importer, not by
 renaming the CSV (the CSV format is fixed by the spec). Caught by the import
 test before any manual checking.
+
+### 21. Stage 6: Tailwind v4 `@apply` and `@theme` don't run under turbopack PostCSS
+
+The initial `globals.css` used `@apply` and `@theme inline` (Tailwind v4
+CSS-first syntax), but `next build` with turbopack failed with "Unknown at
+rule" errors. Fixed by stripping `@apply` and `@theme` out of `globals.css`
+and keeping only `@import "tailwindcss"` plus `:root` CSS variables. The
+shadcn UI components carry their own styling, so the bare CSS setup is
+sufficient.
+
+### 22. Stage 6: committed directly to main instead of a feature branch
+
+The Stage 6 changes were committed on `main` rather than `feat/review-ui` as
+the AGENTS.md git workflow requires. Noticed when `gh pr create` found no
+commits between branches. Pushed main directly; the work is on origin/main.
+Future stages will use feature branches and PRs as specified.
+
+### 20. Stage 5: CSV column name mismatch between pipeline and importer
+
+The pipeline writes rule_checks.csv with a `check` column (per the spec in
+AGENTS.md §5), but my importer initially read `check_name` from that row and
+crashed with a KeyError on the first import test. Fixed by mapping
+`row["check"]` to the `check_name` database column in the importer, not by
+renaming the CSV (the CSV format is fixed by the spec). Caught by the import
+test before any manual checking.

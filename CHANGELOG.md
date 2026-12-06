@@ -31,6 +31,18 @@ stage tags rather than strict semantic versions.
   surrounding text, invalid JSON, 429 with `Retry-After`, timeouts, 400 on
   `response_format`, 401, injected delimiters, invalid tags, fake quotes, and
   the rule floor.
+- `frontend/`: Next.js 16 + Tailwind v4 + shadcn/ui, statically exported with
+  `output: "export"` and `trailingSlash: true`
+- `app/static_ui/`: committed static export, served by Flask; no Node needed at
+  runtime
+- `scripts/build_ui.sh`: rebuild script (`npm ci && npm run build`, then copy
+  `out/` to `app/static_ui/`)
+- `app/server.py`: serves static UI at `/`, `/application/`, and
+  `/application/<path>`; JSON 404 for unknown `/api/` paths
+- List page: table with filters (area, status, result), search, sort,
+  pagination, decisions.csv export
+- Detail page: application, rule results, and AI draft sections plus the
+  decision form (no pre-selected decision; decline requires a reason)
 
 ### Changed
 
