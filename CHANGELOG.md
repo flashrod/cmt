@@ -6,7 +6,7 @@ stage tags rather than strict semantic versions.
 
 ## [Unreleased]
 
-### Added
+### Added (Stage 4: model drafting)
 
 - `pipeline/draft_llm.py`: prompt building, an OpenAI-compatible
   `/chat/completions` client, tolerant JSON parsing, retries with exponential
@@ -31,20 +31,8 @@ stage tags rather than strict semantic versions.
   surrounding text, invalid JSON, 429 with `Retry-After`, timeouts, 400 on
   `response_format`, 401, injected delimiters, invalid tags, fake quotes, and
   the rule floor.
-- `frontend/`: Next.js 16 + Tailwind v4 + shadcn/ui, statically exported with
-  `output: "export"` and `trailingSlash: true`
-- `app/static_ui/`: committed static export, served by Flask; no Node needed at
-  runtime
-- `scripts/build_ui.sh`: rebuild script (`npm ci && npm run build`, then copy
-  `out/` to `app/static_ui/`)
-- `app/server.py`: serves static UI at `/`, `/application/`, and
-  `/application/<path>`; JSON 404 for unknown `/api/` paths
-- List page: table with filters (area, status, result), search, sort,
-  pagination, decisions.csv export
-- Detail page: application, rule results, and AI draft sections plus the
-  decision form (no pre-selected decision; decline requires a reason)
 
-### Changed
+### Changed (Stage 4)
 
 - `tests/conftest.py` keeps the suite away from any real `.env` or API key.
 - The CLI no longer requires `--offline`; it requires the three `LLM_*`
@@ -64,6 +52,47 @@ stage tags rather than strict semantic versions.
 - `app/server.py` and `app/__main__.py`: `python -m app --input --output
   --db --port`, importing on startup and binding to 127.0.0.1.
 - `tests/test_api.py`: 16 tests for the importer and all API endpoints.
+
+### Added (Stage 6: review UI)
+
+- `frontend/`: Next.js 16 + Tailwind v4 + shadcn/ui, statically exported with
+  `output: "export"` and `trailingSlash: true`
+- `app/static_ui/`: committed static export, served by Flask; no Node needed at
+  runtime
+- `scripts/build_ui.sh`: rebuild script (`npm ci && npm run build`, then copy
+  `out/` to `app/static_ui/`)
+- `app/server.py`: serves static UI at `/`, `/application/`, and
+  `/application/<path>`; JSON 404 for unknown `/api/` paths
+- List page: table with filters (area, status, result), search, sort,
+  pagination, decisions.csv export
+- Detail page: application, rule results, and AI draft sections plus the
+  decision form (no pre-selected decision; decline requires a reason)
+
+### Added (Stage 7: evaluation)
+
+- `eval/run_eval.py`: runs `draft_application` on `labelled_sample.jsonl` and
+  writes `output/eval.md` — tag metrics, needs-a-person flag with confusion
+  matrix, mismatch table, stability, speed, offline vs LLM comparison.
+- `eval/__init__.py`: package marker.
+
+### Changed (all stages)
+
+- README, DESIGN, CHANGELOG, AI_LOG updated for each stage.
+- `output/` committed from a real model run (`gemini-2.5-flash`): 204 of 205
+  drafts by the model, one offline fallback.
+
+## [v1.0] - 2026-12-06
+
+Final release: all stages complete (validation, dedupe, rule checks, offline
+and model drafting, review backend, review UI, evaluation).
+
+### Added
+
+- `output/drafts.jsonl`, `output/rule_checks.csv`, `output/rejected.csv`,
+  `output/superseded.csv`, `output/applications_current.jsonl` committed from
+  the model run.
+- `output/eval.md` committed from the offline evaluation run.
+- Annotated tag `v1.0`.
 
 ## [v0.1] - 2026-12-06
 

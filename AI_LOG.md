@@ -194,11 +194,12 @@ the AGENTS.md git workflow requires. Noticed when `gh pr create` found no
 commits between branches. Pushed main directly; the work is on origin/main.
 Future stages will use feature branches and PRs as specified.
 
-### 20. Stage 5: CSV column name mismatch between pipeline and importer
+### 23. Stage 8: docs final pass and release
 
-The pipeline writes rule_checks.csv with a `check` column (per the spec in
-AGENTS.md §5), but my importer initially read `check_name` from that row and
-crashed with a KeyError on the first import test. Fixed by mapping
-`row["check"]` to the `check_name` database column in the importer, not by
-renaming the CSV (the CSV format is fixed by the spec). Caught by the import
-test before any manual checking.
+Updated README (status, commands, eval, notes), DESIGN (eval section, static UI
+already landed) and CHANGELOG (reorganised by stage, added v1.0). Removed a
+duplicate AI_LOG entry. No code changed in Stage 8 beyond docs and the committed
+eval.md; the committed output/ stays the verified model run (204 llm / 1
+offline). The screen recording link could not be added because no browser
+recording tool is available in this environment; the one-command start command
+lets a reviewer reproduce the UI locally.
