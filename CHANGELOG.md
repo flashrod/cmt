@@ -6,7 +6,30 @@ stage tags rather than strict semantic versions.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- `pipeline/draft_llm.py`: prompt building, an OpenAI-compatible
+  `/chat/completions` client, tolerant JSON parsing, retries with exponential
+  backoff and `Retry-After`, and a one-shot fallback when the endpoint rejects
+  `response_format`.
+- `pipeline/drafting.py`: the `llm` mode, with an offline fallback that keeps
+  `drafted_by: offline` and records `llm_unusable_output` or
+  `llm_request_failed`.
+- `pipeline/draft_validate.py`: `model_output_repaired` reason whenever code
+  had to change a model draft.
+- CLI: model mode, `--workers` (1 to 8, default 1) and `--verbose`; model
+  settings are checked before any input is read; progress and retries are
+  logged to stderr.
+- Tests for the model client with a fake endpoint: fences, think blocks,
+  surrounding text, invalid JSON, 429 with `Retry-After`, timeouts, 400 on
+  `response_format`, 401, injected delimiters, invalid tags, fake quotes, and
+  the rule floor.
+
+### Changed
+
+- `tests/conftest.py` keeps the suite away from any real `.env` or API key.
+- The CLI no longer requires `--offline`; it requires the three `LLM_*`
+  variables when `--offline` is absent.
 
 ## [v0.1] - 2026-12-06
 

@@ -93,3 +93,33 @@ exact tag sets and micro F1 0.977. The two misses are "repair old radios"
 wooden furniture" (expected woodworking only). The labels are inconsistent on
 the word "repair", and the sample is small. I did not add exceptions for these
 two items; the Stage 7 report will show the counts and the noise.
+
+### 12. Stage 4: an inline `__import__("sys")`
+
+When adding optional prompt logging I wrote `__import__("sys").stderr` inside
+the function instead of importing `sys` at the top. It worked, but it is
+exactly the clever one-liner the brief forbids. Noticed on re-reading the file;
+replaced with a normal import.
+
+### 13. Stage 4: an edit deleted a docstring
+
+While inserting the repair-tracking helper, my first edit targeted a line that
+also held the next function's docstring, so `_clean_string_list` ended up with
+no docstring and a stray blank line. The test run still passed because the code
+was valid. Noticed by reading the edited region; the helper was inserted and
+the docstring restored.
+
+### 14. Stage 4: a request failure produced the wrong kind of fallback
+
+The first version let `LLMRequestError` escape `build_llm_draft`, so a dead
+endpoint produced a bare "drafting failed in code" draft instead of the offline
+draft the brief asks for. Writing the 401 test exposed it; both request calls
+now return a fallback result with `llm_request_failed`, and the offline drafter
+supplies the content.
+
+### 15. Stage 4: an offline-mode delay leaked into model mode
+
+The worker pool paused before every call to be kind to free tiers, but the
+pause also ran in offline mode when `--workers 2` was passed. Caught while
+reading `_draft_all` after the tests passed; the pause is now limited to model
+mode.

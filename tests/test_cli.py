@@ -6,6 +6,9 @@ import csv
 import json
 from pathlib import Path
 
+import pytest
+
+from pipeline import draft_llm
 from pipeline.__main__ import main
 
 
@@ -172,7 +175,9 @@ def test_missing_applications_file_writes_header_only(
     assert read_jsonl(output_dir / "drafts.jsonl") == []
 
 
-def test_cli_refuses_model_mode_until_it_exists(tmp_path: Path) -> None:
+def test_cli_refuses_model_mode_without_env_vars(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     input_dir = tmp_path / "input"
     output_dir = tmp_path / "output"
     write_input(input_dir, [make_application()], make_areas())
@@ -181,6 +186,52 @@ def test_cli_refuses_model_mode_until_it_exists(tmp_path: Path) -> None:
 
     assert exit_code == 2
     assert not (output_dir / "drafts.jsonl").exists()
+    assert "LLM_BASE_URL" in capsys.readouterr().err
+
+
+def test_cli_model_mode_writes_llm_drafts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    input_dir = tmp_path / "input"
+    output_dir = tmp_path / "output"
+    write_input(input_dir, [make_application()], make_areas())
+
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "test-model")
+    monkeypatch.setenv("LLM_API_KEY", "sk-not-a-real-key")
+
+    content = json.dumps(
+        {
+            "tags": ["electronics"],
+            "summary": "Solders small kits.",
+            "suggested_areas": [{"area_id": "elec", "reason": "Mentions solder."}],
+            "evidence": [{"field": "experience", "quote": "I solder."}],
+            "questions_for_staff": [],
+            "review_reasons": [],
+            "needs_review": False,
+        }
+    )
+
+    class FakeResponse:
+        status_code = 200
+        headers: dict[str, str] = {}
+
+        def json(self) -> object:
+            return {"choices": [{"message": {"content": content}}]}
+
+    monkeypatch.setattr(
+        draft_llm.requests, "post", lambda *args, **kwargs: FakeResponse()
+    )
+
+    exit_code = main(
+        ["--input", str(input_dir), "--output", str(output_dir)]
+    )
+
+    assert exit_code == 0
+    draft = read_jsonl(output_dir / "drafts.jsonl")[0]
+    assert draft["drafted_by"] == "llm"
+    assert draft["model"] == "test-model"
+    assert "rule fail" not in " ".join(draft["review_reasons"])
 
 
 def test_missing_areas_file_is_a_clear_error(tmp_path: Path) -> None:

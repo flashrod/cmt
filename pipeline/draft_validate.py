@@ -55,7 +55,7 @@ def finalise_draft(
     known = set(area_names) if area_names is not None else set(requested)
 
     tags, tag_reasons = _clean_tags(raw.get("tags"))
-    summary = _clean_summary(
+    summary, summary_repaired = _clean_summary(
         raw.get("summary"), _fallback_summary(application, area_names)
     )
     evidence = _clean_evidence(raw.get("evidence"), application)
@@ -65,6 +65,11 @@ def finalise_draft(
     questions = _clean_string_list(raw.get("questions_for_staff"), MAX_QUESTIONS)
     reasons = _clean_string_list(raw.get("review_reasons"), MAX_REASONS)
     reasons.extend(tag_reasons)
+
+    repairs = _repairs(raw, summary_repaired, evidence, suggested)
+    if drafted_by == "llm" and repairs:
+        reasons.append("model_output_repaired: " + ", ".join(repairs))
+
     needs_review = bool(raw.get("needs_review"))
 
     draft: dict[str, Any] = {
@@ -104,20 +109,26 @@ def _clean_tags(value: object) -> tuple[list[str], list[str]]:
     return sorted(kept), reasons
 
 
-def _clean_summary(value: object, fallback: str) -> str:
-    """Drop sentences with decision language, then limit to two sentences."""
+def _clean_summary(value: object, fallback: str) -> tuple[str, bool]:
+    """Drop sentences with decision language, then limit to two sentences.
 
-    text = value.strip() if isinstance(value, str) else ""
-    text = _WHITESPACE_RE.sub(" ", text).strip()
-    if not text:
-        return fallback
+    Returns the summary and whether it had to be changed at all, so a repaired
+    model draft can be flagged for a person.
+    """
 
-    sentences = _SENTENCE_SPLIT_RE.split(text)
+    original = value.strip() if isinstance(value, str) else ""
+    normalised = _WHITESPACE_RE.sub(" ", original).strip()
+    if not normalised:
+        return fallback, True
+
+    sentences = _SENTENCE_SPLIT_RE.split(normalised)
     kept = [sentence for sentence in sentences if not _DECISION_RE.search(sentence)]
     text = " ".join(kept[:2]).strip()
     if len(text) > MAX_SUMMARY_CHARS:
         text = _truncate_at_word(text, MAX_SUMMARY_CHARS)
-    return text or fallback
+    if not text:
+        return fallback, True
+    return text, text != normalised
 
 
 def _clean_evidence(
@@ -191,6 +202,31 @@ def _clean_suggested_areas(
             }
         )
     return suggested
+
+
+def _repairs(
+    raw: dict[str, Any],
+    summary_repaired: bool,
+    evidence: list[dict[str, str]],
+    suggested: list[dict[str, str]],
+) -> list[str]:
+    """Name the parts of a model draft that code had to change."""
+
+    notes: list[str] = []
+    if summary_repaired:
+        notes.append("summary")
+
+    raw_evidence = raw.get("evidence")
+    if not isinstance(raw_evidence, list) or len(evidence) != len(raw_evidence):
+        notes.append("evidence")
+
+    raw_suggested = raw.get("suggested_areas")
+    if not isinstance(raw_suggested, list) or len(suggested) != len(
+        raw_suggested
+    ):
+        notes.append("suggested_areas")
+
+    return notes
 
 
 def _clean_string_list(value: object, limit: int) -> list[str]:

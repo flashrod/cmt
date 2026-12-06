@@ -11,10 +11,11 @@ sets one.
 
 ## Status
 
-This repository is built in stages. **Stage 3 is complete** and tagged `v0.1`:
-validation, repeat-applicant handling, rule checks, and the deterministic
-offline drafter all run end to end. Model drafting, the review app and the
-evaluation script arrive in later stages. The README will be extended at each
+This repository is built in stages. **Stage 4 is complete**: validation,
+repeat-applicant handling, rule checks, the deterministic offline drafter and
+the model drafter all run end to end. The committed `output/` is from the
+offline run until the final model run in Stage 8. The review app and evaluation
+script arrive in later stages. The README will be extended at each
 stage; the final version is written in Stage 8.
 
 ## Prerequisites
@@ -47,23 +48,32 @@ Offline mode needs no key and makes no network calls.
 ## Commands
 
 ```bash
-# Validate, dedupe, run rule checks and draft offline notes
+# Offline: validate, dedupe, run rule checks, draft from keywords
 python -m pipeline --input data --output output --offline
 
-# Optional: judge age and induction rules as of a different date
-python -m pipeline --input data --output output --offline --as-of 2026-12-01
+# Model: same pipeline, one model call per current application
+python -m pipeline --input data --output output
+
+# Optional flags
+python -m pipeline --input data --output output --as-of 2026-12-01
+python -m pipeline --input data --output output --workers 2
+python -m pipeline --input data --output output --verbose   # logs full prompts
 
 # Tests
 pytest
 ```
 
-Model drafting arrives in Stage 4; until then the CLI asks for `--offline`.
-The review app and evaluation script arrive in later stages.
+Without `--offline` the CLI checks the three `LLM_*` variables first and exits
+with a clear message if any are missing. Every unusable model reply falls back
+to the offline draft and is flagged for review, so a run always finishes. A
+model-mode run logs `retries` in its summary line. `--workers` defaults to 1 to
+stay friendly to free-tier rate limits. The review app and evaluation script
+arrive in later stages.
 
 ## Where the outputs are
 
 All outputs are written to the `--output` folder (default in the commands above:
-`output/`). Stage 3 writes:
+`output/`). The pipeline always writes all five:
 
 | File | Content |
 |---|---|
@@ -71,7 +81,7 @@ All outputs are written to the `--output` folder (default in the commands above:
 | `output/superseded.csv` | Earlier submissions replaced by a later one: `application_id, replaced_by` |
 | `output/rule_checks.csv` | Four code-only checks per open area (`area_open`, `age`, `induction`, `availability`), or only `area_open` for a closed/unknown area |
 | `output/applications_current.jsonl` | The current validated applications, one JSON object per line, for the review app |
-| `output/drafts.jsonl` | One draft per current application, from the deterministic offline drafter |
+| `output/drafts.jsonl` | One draft per current application, from the model or the offline drafter |
 
 ## Notes
 
