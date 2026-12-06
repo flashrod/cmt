@@ -57,6 +57,7 @@ python -m pipeline --input data --output output
 # Optional flags
 python -m pipeline --input data --output output --as-of 2026-12-01
 python -m pipeline --input data --output output --workers 2
+python -m pipeline --input data --output output --request-interval 4.3
 python -m pipeline --input data --output output --verbose   # logs full prompts
 
 # Tests
@@ -67,8 +68,10 @@ Without `--offline` the CLI checks the three `LLM_*` variables first and exits
 with a clear message if any are missing. Every unusable model reply falls back
 to the offline draft and is flagged for review, so a run always finishes. A
 model-mode run logs `retries` in its summary line. `--workers` defaults to 1 to
-stay friendly to free-tier rate limits. The review app and evaluation script
-arrive in later stages.
+stay friendly to free-tier rate limits; `--request-interval` adds a minimum
+spacing between calls on one shared schedule (about 4.3 seconds keeps a
+15-requests-per-minute free tier under its limit). The review app and evaluation
+script arrive in later stages.
 
 ## Where the outputs are
 
@@ -86,6 +89,9 @@ All outputs are written to the `--output` folder (default in the commands above:
 ## Notes
 
 - Input data in `data/` is read-only and treated as untrusted text.
-- The committed `output/` folder will be produced with a real model in Stage 8;
-  the exact model name will be recorded here then.
+- The committed `output/` comes from a real model run on 6 December 2026 with
+  `gemini-2.5-flash` through Google's OpenAI-compatible endpoint: 204 of 205
+  drafts by the model, one offline fallback (a 50,000-character spam field,
+  fixed by the 4,000-character cap after that run). Stage 8 re-runs the full
+  pipeline with the final code and commits that output.
 - Screen recording: added in Stage 8.

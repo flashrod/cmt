@@ -17,9 +17,16 @@ stage tags rather than strict semantic versions.
   `llm_request_failed`.
 - `pipeline/draft_validate.py`: `model_output_repaired` reason whenever code
   had to change a model draft.
-- CLI: model mode, `--workers` (1 to 8, default 1) and `--verbose`; model
-  settings are checked before any input is read; progress and retries are
-  logged to stderr.
+- CLI: model mode, `--workers` (1 to 8, default 1), `--request-interval` and
+  `--verbose`; model settings are checked before any input is read; progress
+  and retries are logged to stderr.
+- A fairness line in the system prompt: the model must not raise concerns based
+  on criminal history, health, disability, nationality, ethnicity, religion,
+  sex or age.
+- `RetryInfo.retryDelay` from a 429 response body is honoured, so a free-tier
+  rate limit is waited out rather than exhausted.
+- Each free-text field is capped at 4,000 characters in the prompt, after a
+  50,000-character spam field made the model return truncated JSON.
 - Tests for the model client with a fake endpoint: fences, think blocks,
   surrounding text, invalid JSON, 429 with `Retry-After`, timeouts, 400 on
   `response_format`, 401, injected delimiters, invalid tags, fake quotes, and
