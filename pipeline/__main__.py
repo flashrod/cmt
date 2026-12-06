@@ -65,6 +65,20 @@ def _parse_workers(value: str) -> int:
     return workers
 
 
+def _parse_interval(value: str) -> float:
+    """Parse --request-interval, rejecting negative values."""
+
+    try:
+        seconds = float(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(
+            f"expected seconds, got {value!r}"
+        ) from exc
+    if seconds < 0:
+        raise argparse.ArgumentTypeError("interval cannot be negative")
+    return seconds
+
+
 def _draft_all(
     applications: list[Any],
     checks_by_application: dict[str, list[Any]],
@@ -160,6 +174,15 @@ def main(argv: list[str] | None = None) -> int:
         help=f"parallel model calls, 1 to {MAX_WORKERS} (default 1)",
     )
     parser.add_argument(
+        "--request-interval",
+        type=_parse_interval,
+        default=0.0,
+        help=(
+            "minimum seconds between model calls; about 4.5 on a 15/min "
+            "free tier (default 0)"
+        ),
+    )
+    parser.add_argument(
         "--verbose",
         action="store_true",
         help="log full prompts; off by default because they contain applicant text",
@@ -179,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     draft_llm.log_prompts = args.verbose
+    draft_llm.set_request_interval(args.request_interval)
 
     if not args.input.is_dir():
         print(
