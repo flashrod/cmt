@@ -11,9 +11,9 @@ sets one.
 
 ## Status
 
-This repository is built in stages. **Stage 1 is complete**: the repository
-skeleton, validation and `rejected.csv`. Dedupe, rule checks, drafting, the
-review app and the evaluation script arrive in later stages. The README will be
+This repository is built in stages. **Stage 2 is complete**: validation,
+repeat-applicant handling, and the code-only rule checks. Drafting, the review
+app and the evaluation script arrive in later stages. The README will be
 extended at each stage; the final version is written in Stage 8.
 
 ## Prerequisites
@@ -46,7 +46,7 @@ Offline mode needs no key and makes no network calls.
 ## Commands
 
 ```bash
-# Validate applications, write output/rejected.csv (Stage 1)
+# Validate lines, keep the latest submission per person, run rule checks
 python -m pipeline --input data --output output --offline
 
 # Optional: judge age and induction rules as of a different date
@@ -61,11 +61,14 @@ Later stages add the model run, the review app and the evaluation script.
 ## Where the outputs are
 
 All outputs are written to the `--output` folder (default in the commands above:
-`output/`). Stage 1 writes:
+`output/`). Stage 2 writes:
 
 | File | Content |
 |---|---|
 | `output/rejected.csv` | One row per physical line that could not be used, with the 1-based line number and a stable reason code |
+| `output/superseded.csv` | Earlier submissions replaced by a later one: `application_id, replaced_by` |
+| `output/rule_checks.csv` | Four code-only checks per open area (`area_open`, `age`, `induction`, `availability`), or only `area_open` for a closed/unknown area |
+| `output/applications_current.jsonl` | The current validated applications, one JSON object per line, for the review app |
 
 ## Notes
 

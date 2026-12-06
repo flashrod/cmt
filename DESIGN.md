@@ -10,8 +10,12 @@ is parsed as JSON and validated. Valid applications are normalised (area ids
 lowercased and trimmed, display strings trimmed) but the free text used for
 evidence quotes is copied exactly. Invalid lines are written to
 `output/rejected.csv` with the physical line number and a reason that starts
-with a stable code. Later stages add repeat-applicant handling, rule checks,
-drafting and a review app on top of the same loader.
+with a stable code.
+
+Stage 2 groups the valid applications by person, keeps the latest submission,
+and runs four deterministic checks per open area. Rule results come only from
+`pipeline/rules.py`; no model is involved. Later stages add drafting and a
+review app on top of the same loader and rule output.
 
 ## Decisions
 
@@ -60,9 +64,47 @@ These were the ambiguities found in Stage 0, with the answer used in the code.
   with the same id is not called a duplicate.
 - Each line is handled inside a catch-all, so one bad record cannot stop the run.
 
+### Stage 2 dedupe details
+
+- The identity key uses name + date of birth first, then email, then phone, then
+  application id. Name is Unicode-normalised, case-folded and whitespace-collapsed;
+  invisible characters (U+200B, U+200C, U+200D, U+FEFF) are removed.
+- Phone comparison drops punctuation, a leading `00`, an Indian `91` prefix on
+  twelve-digit numbers, and a single leading zero. Fewer than seven digits is
+  not an identifier.
+- "Latest" is the greatest `submitted_at` converted to UTC. Ties go to the later
+  physical line. A record with a missing, naive or unparseable timestamp can
+  never beat a usable one; if every record in a group is unusable, the later
+  line wins so the result is still deterministic. Such records get a warning.
+- Every earlier submission points at the final winner, not an intermediate one.
+
+### Stage 2 rule details
+
+- Check order per area is `area_open`, `age`, `induction`, `availability`.
+- Age is completed years on the as-of date. A 29 February birthday becomes
+  1 March in non-leap years. A DOB that is missing, unparseable, in the future
+  or older than 120 years gives `unclear`; so does a `stated_age` more than one
+  year away from the computed age. `stated_age` alone never passes.
+- The guardian rule applies only when the applicant meets `min_age` and is
+  below `guardian_below`; a non-blank `guardian.name` passes, anything else
+  fails. The guardian is never contacted or verified.
+- Induction codes compare trimmed and case-insensitively. The most recent
+  `completed_on` is used. Twelve months from completion is the expiry date, so
+  the check fails on that date; leap-day anniversaries clamp to 28 February.
+- Availability uses the week containing the as-of date, Monday to Sunday. Each
+  window and slot is materialised on real dates and compared as UTC instants,
+  so time zones and daylight-saving changes are handled. A single pair must
+  overlap by at least 60 minutes; overlaps from different pairs are never added.
+- A Sunday-night window is materialised in the neighbouring Monday as well, so
+  it can meet a Monday-morning slot. Equal `from` and `to` describes a full
+  24-hour window; `24:00` is accepted as end of day.
+- Invalid individual windows are skipped and the count is reported in the
+  detail. No valid windows, a missing time zone or an invalid IANA name gives
+  `unclear`; free-text availability notes are never parsed.
+
 ## What is sent to the model (Stage 4)
 
-Nothing yet in Stage 1. When drafting is added, the model will receive only the
+Nothing yet. When drafting is added, the model will receive only the
 `experience` and `project_idea` text, requested area ids and names, the code's
 rule results, and the allowed tag list. Name, email, phone, date of birth,
 stated age, guardian, emergency contact, availability notes and application id

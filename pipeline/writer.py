@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import os
 import tempfile
 from pathlib import Path
@@ -45,6 +46,43 @@ def write_csv_atomic(
         os.replace(temporary_name, path)
     except Exception:
         # Clean up the temporary file if anything went wrong.
+        try:
+            os.unlink(temporary_name)
+        except OSError:
+            pass
+        raise
+
+
+def write_jsonl_atomic(
+    path: Path,
+    records: Iterable[Mapping[str, Any]],
+) -> None:
+    """Write one JSON object per line to a temporary file, then replace.
+
+    JSON Lines is easier to keep intact than CSV for nested application data.
+    `ensure_ascii=False` keeps applicant text readable; the file is UTF-8.
+    """
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    file_descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.name}.",
+        suffix=".tmp",
+        dir=path.parent,
+    )
+
+    try:
+        with os.fdopen(
+            file_descriptor, "w", encoding="utf-8", newline=""
+        ) as handle:
+            for record in records:
+                handle.write(
+                    json.dumps(record, ensure_ascii=False, sort_keys=False)
+                )
+                handle.write("\n")
+        os.replace(temporary_name, path)
+    except Exception:
         try:
             os.unlink(temporary_name)
         except OSError:

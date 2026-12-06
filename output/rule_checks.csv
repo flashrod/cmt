@@ -1,0 +1,963 @@
+application_id,area_id,check,result,detail
+APP-10522,metal,area_open,pass,status open
+APP-10522,metal,age,pass,age 19 on 2026-12-01; min_age 18
+APP-10522,metal,induction,fail,no IND-METAL induction on record
+APP-10522,metal,availability,pass,Fri 17:30-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-10908,text,area_open,pass,status open
+APP-10908,text,age,pass,age 21 on 2026-12-01; min_age 12
+APP-10908,text,induction,fail,no IND-TEXT induction on record
+APP-10908,text,availability,pass,Sun 12:30-14:30 Asia/Singapore overlaps Sun 10:00-13:00 Asia/Kolkata (120 min)
+APP-11347,text,area_open,pass,status open
+APP-11347,text,age,pass,age 43 on 2026-12-01; min_age 12
+APP-11347,text,induction,fail,no IND-TEXT induction on record
+APP-11347,text,availability,pass,Wed 17:00-20:00 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (120 min)
+APP-11497,elec,area_open,pass,status open
+APP-11497,elec,age,pass,age 34 on 2026-12-01; min_age 12
+APP-11497,elec,induction,fail,no IND-ELEC induction on record
+APP-11497,elec,availability,pass,Mon 10:30-13:00 Europe/London overlaps Mon 17:00-20:00 Asia/Kolkata (90 min)
+APP-12325,wood,area_open,pass,status open
+APP-12325,wood,age,fail,age 14 on 2026-12-01; min_age 16
+APP-12325,wood,induction,fail,no IND-WOOD induction on record
+APP-12325,wood,availability,pass,Tue 18:00-20:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-13296,metal,area_open,pass,status open
+APP-13296,metal,age,pass,age 46 on 2026-12-01; min_age 18
+APP-13296,metal,induction,pass,IND-METAL completed 2026-03-31; valid until 2027-03-31
+APP-13296,metal,availability,pass,Fri 17:30-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-13296,text,area_open,pass,status open
+APP-13296,text,age,pass,age 46 on 2026-12-01; min_age 12
+APP-13296,text,induction,fail,no IND-TEXT induction on record
+APP-13296,text,availability,pass,Sun 10:00-13:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (180 min)
+APP-13401,wood,area_open,pass,status open
+APP-13401,wood,age,pass,age 54 on 2026-12-01; min_age 16
+APP-13401,wood,induction,fail,no IND-WOOD induction on record
+APP-13401,wood,availability,pass,Tue 16:30-18:30 Asia/Dubai overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-13921,wood,area_open,pass,status open
+APP-13921,wood,age,pass,age 44 on 2026-12-01; min_age 16
+APP-13921,wood,induction,fail,no IND-WOOD induction on record
+APP-13921,wood,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-14215,print3d,area_open,pass,status open
+APP-14215,print3d,age,pass,age 52 on 2026-12-01; min_age 12
+APP-14215,print3d,induction,fail,no IND-PRINT induction on record
+APP-14215,print3d,availability,pass,Sat 09:00-12:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (120 min)
+APP-14506,metal,area_open,pass,status open
+APP-14506,metal,age,pass,age 38 on 2026-12-01; min_age 18
+APP-14506,metal,induction,fail,no IND-METAL induction on record
+APP-14506,metal,availability,pass,Sat 13:30-16:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-14506,text,area_open,pass,status open
+APP-14506,text,age,pass,age 38 on 2026-12-01; min_age 12
+APP-14506,text,induction,fail,no IND-TEXT induction on record
+APP-14506,text,availability,pass,Wed 17:30-20:00 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (120 min)
+APP-14580,text,area_open,pass,status open
+APP-14580,text,age,pass,age 45 on 2026-12-01; min_age 12
+APP-14580,text,induction,fail,no IND-TEXT induction on record
+APP-14580,text,availability,pass,Wed 21:00-00:00 Asia/Singapore overlaps Wed 18:00-21:00 Asia/Kolkata (150 min)
+APP-15030,elec,area_open,pass,status open
+APP-15030,elec,age,pass,age 39 on 2026-12-01; min_age 12
+APP-15030,elec,induction,fail,no IND-ELEC induction on record
+APP-15030,elec,availability,pass,Mon 16:00-18:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (60 min)
+APP-15030,wood,area_open,pass,status open
+APP-15030,wood,age,pass,age 39 on 2026-12-01; min_age 16
+APP-15030,wood,induction,pass,IND-WOOD completed 2026-05-13; valid until 2027-05-13
+APP-15030,wood,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-15180,print3d,area_open,pass,status open
+APP-15180,print3d,age,pass,age 22 on 2026-12-01; min_age 12
+APP-15180,print3d,induction,fail,no IND-PRINT induction on record
+APP-15180,print3d,availability,pass,Sat 10:30-12:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (120 min)
+APP-15314,elec,area_open,pass,status open
+APP-15314,elec,age,pass,age 21 on 2026-12-01; min_age 12
+APP-15314,elec,induction,fail,no IND-ELEC induction on record
+APP-15314,elec,availability,pass,Sun 10:30-12:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (90 min)
+APP-15520,metal,area_open,pass,status open
+APP-15520,metal,age,pass,age 55 on 2026-12-01; min_age 18
+APP-15520,metal,induction,fail,no IND-METAL induction on record
+APP-15520,metal,availability,pass,Fri 17:00-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-15574,print3d,area_open,pass,status open
+APP-15574,print3d,age,pass,age 48 on 2026-12-01; min_age 12
+APP-15574,print3d,induction,fail,no IND-PRINT induction on record
+APP-15574,print3d,availability,pass,Thu 16:00-19:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (180 min)
+APP-15574,wood,area_open,pass,status open
+APP-15574,wood,age,pass,age 48 on 2026-12-01; min_age 16
+APP-15574,wood,induction,pass,IND-WOOD completed 2026-06-23; valid until 2027-06-23
+APP-15574,wood,availability,pass,Sat 10:00-12:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (120 min)
+APP-16095,elec,area_open,pass,status open
+APP-16095,elec,age,pass,age 54 on 2026-12-01; min_age 12
+APP-16095,elec,induction,fail,no IND-ELEC induction on record
+APP-16095,elec,availability,pass,Sun 11:00-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-16126,elec,area_open,pass,status open
+APP-16126,elec,age,pass,age 44 on 2026-12-01; min_age 12
+APP-16126,elec,induction,fail,no IND-ELEC induction on record
+APP-16126,elec,availability,pass,Mon 16:30-19:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-16140,elec,area_open,pass,status open
+APP-16140,elec,age,pass,age 33 on 2026-12-01; min_age 12
+APP-16140,elec,induction,fail,no IND-ELEC induction on record
+APP-16140,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-16273,elec,area_open,pass,status open
+APP-16273,elec,age,pass,age 51 on 2026-12-01; min_age 12
+APP-16273,elec,induction,fail,no IND-ELEC induction on record
+APP-16273,elec,availability,pass,Mon 16:00-19:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-16687,elec,area_open,pass,status open
+APP-16687,elec,age,pass,age 54 on 2026-12-01; min_age 12
+APP-16687,elec,induction,fail,no IND-ELEC induction on record
+APP-16687,elec,availability,pass,Wed 17:00-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-18240,elec,area_open,pass,status open
+APP-18240,elec,age,pass,age 41 on 2026-12-01; min_age 12
+APP-18240,elec,induction,fail,no IND-ELEC induction on record
+APP-18240,elec,availability,pass,Sun 05:00-07:30 Europe/London overlaps Sun 11:00-15:00 Asia/Kolkata (120 min)
+APP-18352,elec,area_open,pass,status open
+APP-18352,elec,age,pass,age 20 on 2026-12-01; min_age 12
+APP-18352,elec,induction,fail,no IND-ELEC induction on record
+APP-18352,elec,availability,pass,Sun 06:00-09:00 Europe/London overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-19292,metal,area_open,pass,status open
+APP-19292,metal,age,pass,age 47 on 2026-12-01; min_age 18
+APP-19292,metal,induction,fail,no IND-METAL induction on record
+APP-19292,metal,availability,pass,Fri 18:00-20:30 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (150 min)
+APP-19795,elec,area_open,pass,status open
+APP-19795,elec,age,pass,age 46 on 2026-12-01; min_age 12
+APP-19795,elec,induction,fail,no IND-ELEC induction on record
+APP-19795,elec,availability,pass,Wed 16:30-18:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (90 min)
+APP-20335,print3d,area_open,pass,status open
+APP-20335,print3d,age,pass,age 27 on 2026-12-01; min_age 12
+APP-20335,print3d,induction,pass,IND-PRINT completed 2026-03-17; valid until 2027-03-17
+APP-20335,print3d,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-20679,elec,area_open,pass,status open
+APP-20679,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-20679,elec,induction,fail,no IND-ELEC induction on record
+APP-20679,elec,availability,pass,Wed 17:00-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-23813,text,area_open,pass,status open
+APP-23813,text,age,pass,age 41 on 2026-12-01; min_age 12
+APP-23813,text,induction,fail,no IND-TEXT induction on record
+APP-23813,text,availability,pass,Sun 10:00-12:30 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (150 min)
+APP-23997,elec,area_open,pass,status open
+APP-23997,elec,age,pass,age 42 on 2026-12-01; min_age 12
+APP-23997,elec,induction,fail,no IND-ELEC induction on record
+APP-23997,elec,availability,pass,Sun 10:00-12:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (90 min)
+APP-24305,elec,area_open,pass,status open
+APP-24305,elec,age,pass,age 36 on 2026-12-01; min_age 12
+APP-24305,elec,induction,fail,no IND-ELEC induction on record
+APP-24305,elec,availability,pass,Mon 20:00-22:00 Asia/Singapore overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-24484,elec,area_open,pass,status open
+APP-24484,elec,age,pass,age 29 on 2026-12-01; min_age 12
+APP-24484,elec,induction,fail,no IND-ELEC induction on record
+APP-24484,elec,availability,pass,Mon 17:30-20:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-24485,elec,area_open,pass,status open
+APP-24485,elec,age,pass,age 31 on 2026-12-01; min_age 12
+APP-24485,elec,induction,fail,no IND-ELEC induction on record
+APP-24485,elec,availability,pass,Sun 11:30-14:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-24485,wood,area_open,pass,status open
+APP-24485,wood,age,pass,age 31 on 2026-12-01; min_age 16
+APP-24485,wood,induction,fail,no IND-WOOD induction on record
+APP-24485,wood,availability,pass,Sat 10:30-13:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (180 min)
+APP-25065,text,area_open,pass,status open
+APP-25065,text,age,pass,age 47 on 2026-12-01; min_age 12
+APP-25065,text,induction,fail,no IND-TEXT induction on record
+APP-25065,text,availability,pass,Wed 18:30-21:30 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (150 min)
+APP-25710,wood,area_open,pass,status open
+APP-25710,wood,age,pass,age 41 on 2026-12-01; min_age 16
+APP-25710,wood,induction,fail,no IND-WOOD induction on record
+APP-25710,wood,availability,pass,Tue 16:30-19:30 Asia/Dubai overlaps Tue 18:00-21:00 Asia/Kolkata (180 min)
+APP-26720,metal,area_open,pass,status open
+APP-26720,metal,age,pass,age 49 on 2026-12-01; min_age 18
+APP-26720,metal,induction,pass,IND-METAL completed 2026-08-03; valid until 2027-08-03
+APP-26720,metal,availability,pass,Fri 17:30-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-27262,elec,area_open,pass,status open
+APP-27262,elec,age,pass,age 45 on 2026-12-01; min_age 12
+APP-27262,elec,induction,fail,no IND-ELEC induction on record
+APP-27262,elec,availability,pass,Mon 17:00-20:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (180 min)
+APP-27448,metal,area_open,pass,status open
+APP-27448,metal,age,pass,age 43 on 2026-12-01; min_age 18
+APP-27448,metal,induction,fail,no IND-METAL induction on record
+APP-27448,metal,availability,pass,Sat 14:00-16:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (150 min)
+APP-27607,elec,area_open,pass,status open
+APP-27607,elec,age,pass,age 35 on 2026-12-01; min_age 12
+APP-27607,elec,induction,fail,no IND-ELEC induction on record
+APP-27607,elec,availability,pass,Wed 17:00-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (180 min)
+APP-28015,metal,area_open,pass,status open
+APP-28015,metal,age,pass,age 30 on 2026-12-01; min_age 18
+APP-28015,metal,induction,fail,no IND-METAL induction on record
+APP-28015,metal,availability,pass,Fri 18:30-20:30 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-28834,wood,area_open,pass,status open
+APP-28834,wood,age,pass,age 53 on 2026-12-01; min_age 16
+APP-28834,wood,induction,pass,IND-WOOD completed 2026-11-04; valid until 2027-11-04
+APP-28834,wood,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (180 min)
+APP-29403,print3d,area_open,pass,status open
+APP-29403,print3d,age,pass,age 26 on 2026-12-01; min_age 12
+APP-29403,print3d,induction,fail,no IND-PRINT induction on record
+APP-29403,print3d,availability,pass,Thu 16:00-19:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (180 min)
+APP-29769,text,area_open,pass,status open
+APP-29769,text,age,pass,age 36 on 2026-12-01; min_age 12
+APP-29769,text,induction,fail,no IND-TEXT induction on record
+APP-29769,text,availability,pass,Sun 09:00-11:30 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (90 min)
+APP-30240,elec,area_open,pass,status open
+APP-30240,elec,age,pass,age 54 on 2026-12-01; min_age 12
+APP-30240,elec,induction,fail,no IND-ELEC induction on record
+APP-30240,elec,availability,pass,Mon 16:00-18:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (90 min)
+APP-30327,elec,area_open,pass,status open
+APP-30327,elec,age,pass,age 46 on 2026-12-01; min_age 12
+APP-30327,elec,induction,fail,no IND-ELEC induction on record
+APP-30327,elec,availability,pass,Sun 08:30-10:30 Asia/Dubai overlaps Sun 11:00-15:00 Asia/Kolkata (60 min)
+APP-30327,wood,area_open,pass,status open
+APP-30327,wood,age,pass,age 46 on 2026-12-01; min_age 16
+APP-30327,wood,induction,fail,no IND-WOOD induction on record
+APP-30327,wood,availability,pass,Sat 07:30-10:30 Asia/Dubai overlaps Sat 10:00-16:00 Asia/Kolkata (120 min)
+APP-30954,elec,area_open,pass,status open
+APP-30954,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-30954,elec,induction,pass,IND-ELEC completed 2026-05-27; valid until 2027-05-27
+APP-30954,elec,availability,pass,Wed 17:30-20:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-32569,metal,area_open,pass,status open
+APP-32569,metal,age,pass,age 55 on 2026-12-01; min_age 18
+APP-32569,metal,induction,fail,no IND-METAL induction on record
+APP-32569,metal,availability,pass,Fri 20:00-23:00 Asia/Singapore overlaps Fri 18:00-21:00 Asia/Kolkata (150 min)
+APP-32569,text,area_open,pass,status open
+APP-32569,text,age,pass,age 55 on 2026-12-01; min_age 12
+APP-32569,text,induction,pass,IND-TEXT completed 2026-03-16; valid until 2027-03-16
+APP-32569,text,availability,pass,Sun 12:30-15:30 Asia/Singapore overlaps Sun 10:00-13:00 Asia/Kolkata (180 min)
+APP-32812,print3d,area_open,pass,status open
+APP-32812,print3d,age,pass,age 37 on 2026-12-01; min_age 12
+APP-32812,print3d,induction,fail,no IND-PRINT induction on record
+APP-32812,print3d,availability,fail,best overlap 0 min
+APP-32866,metal,area_open,pass,status open
+APP-32866,metal,age,pass,age 28 on 2026-12-01; min_age 18
+APP-32866,metal,induction,pass,IND-METAL completed 2026-04-30; valid until 2027-04-30
+APP-32866,metal,availability,pass,Fri 12:30-15:00 Europe/London overlaps Fri 18:00-21:00 Asia/Kolkata (150 min)
+APP-33641,elec,area_open,pass,status open
+APP-33641,elec,age,pass,age 35 on 2026-12-01; min_age 12
+APP-33641,elec,induction,fail,no IND-ELEC induction on record
+APP-33641,elec,availability,pass,Wed 16:30-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-33641,robotics,area_open,unclear,unknown area id
+APP-33857,metal,area_open,pass,status open
+APP-33857,metal,age,pass,age 33 on 2026-12-01; min_age 18
+APP-33857,metal,induction,pass,IND-METAL completed 2026-07-18; valid until 2027-07-18
+APP-33857,metal,availability,pass,Sat 13:00-16:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-33860,print3d,area_open,pass,status open
+APP-33860,print3d,age,pass,age 54 on 2026-12-01; min_age 12
+APP-33860,print3d,induction,fail,no IND-PRINT induction on record
+APP-33860,print3d,availability,pass,Thu 16:00-19:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (180 min)
+APP-34784,elec,area_open,pass,status open
+APP-34784,elec,age,pass,age 44 on 2026-12-01; min_age 12
+APP-34784,elec,induction,pass,IND-ELEC completed 2026-10-11; valid until 2027-10-11
+APP-34784,elec,availability,pass,Mon 17:30-20:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-34826,elec,area_open,pass,status open
+APP-34826,elec,age,pass,age 30 on 2026-12-01; min_age 12
+APP-34826,elec,induction,fail,no IND-ELEC induction on record
+APP-34826,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-34913,wood,area_open,pass,status open
+APP-34913,wood,age,pass,age 29 on 2026-12-01; min_age 16
+APP-34913,wood,induction,fail,no IND-WOOD induction on record
+APP-34913,wood,availability,pass,Sat 10:30-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (120 min)
+APP-35292,elec,area_open,pass,status open
+APP-35292,elec,age,pass,age 20 on 2026-12-01; min_age 12
+APP-35292,elec,induction,fail,no IND-ELEC induction on record
+APP-35292,elec,availability,pass,Mon 18:30-20:30 Asia/Singapore overlaps Mon 17:00-20:00 Asia/Kolkata (60 min)
+APP-35292,metal,area_open,pass,status open
+APP-35292,metal,age,pass,age 20 on 2026-12-01; min_age 18
+APP-35292,metal,induction,fail,no IND-METAL induction on record
+APP-35292,metal,availability,pass,Sat 15:30-17:30 Asia/Singapore overlaps Sat 14:00-18:00 Asia/Kolkata (60 min)
+APP-36644,wood,area_open,pass,status open
+APP-36644,wood,age,pass,age 51 on 2026-12-01; min_age 16
+APP-36644,wood,induction,fail,no IND-WOOD induction on record
+APP-36644,wood,availability,pass,Tue 18:30-21:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (150 min)
+APP-36701,elec,area_open,pass,status open
+APP-36701,elec,age,pass,age 33 on 2026-12-01; min_age 12
+APP-36701,elec,induction,pass,IND-ELEC completed 2026-10-05; valid until 2027-10-05
+APP-36701,elec,availability,pass,Wed 16:30-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-36771,text,area_open,pass,status open
+APP-36771,text,age,pass,age 37 on 2026-12-01; min_age 12
+APP-36771,text,induction,pass,IND-TEXT completed 2026-08-13; valid until 2027-08-13
+APP-36771,text,availability,pass,Wed 18:30-21:00 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (150 min)
+APP-36771,wood,area_open,pass,status open
+APP-36771,wood,age,pass,age 37 on 2026-12-01; min_age 16
+APP-36771,wood,induction,fail,no IND-WOOD induction on record
+APP-36771,wood,availability,pass,Sat 09:30-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-37559,elec,area_open,pass,status open
+APP-37559,elec,age,pass,age 53 on 2026-12-01; min_age 12
+APP-37559,elec,induction,pass,IND-ELEC completed 2026-11-08; valid until 2027-11-08
+APP-37559,elec,availability,pass,Sun 10:30-12:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (90 min)
+APP-38182,elec,area_open,pass,status open
+APP-38182,elec,age,pass,age 46 on 2026-12-01; min_age 12
+APP-38182,elec,induction,fail,no IND-ELEC induction on record
+APP-38182,elec,availability,pass,Wed 16:00-18:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (90 min)
+APP-38182,wood,area_open,pass,status open
+APP-38182,wood,age,pass,age 46 on 2026-12-01; min_age 16
+APP-38182,wood,induction,fail,no IND-WOOD induction on record
+APP-38182,wood,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-38531,print3d,area_open,pass,status open
+APP-38531,print3d,age,pass,age 21 on 2026-12-01; min_age 12
+APP-38531,print3d,induction,fail,no IND-PRINT induction on record
+APP-38531,print3d,availability,pass,Thu 15:00-17:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (60 min)
+APP-38934,print3d,area_open,pass,status open
+APP-38934,print3d,age,pass,age 51 on 2026-12-01; min_age 12
+APP-38934,print3d,induction,fail,no IND-PRINT induction on record
+APP-38934,print3d,availability,pass,Thu 15:00-17:30 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (90 min)
+APP-39691,text,area_open,pass,status open
+APP-39691,text,age,pass,age 36 on 2026-12-01; min_age 12
+APP-39691,text,induction,pass,IND-TEXT completed 2026-06-16; valid until 2027-06-16
+APP-39691,text,availability,pass,Sun 10:30-13:30 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (150 min)
+APP-39715,elec,area_open,pass,status open
+APP-39715,elec,age,pass,age 40 on 2026-12-01; min_age 12
+APP-39715,elec,induction,fail,no IND-ELEC induction on record
+APP-39715,elec,availability,pass,Wed 17:00-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (180 min)
+APP-40318,text,area_open,pass,status open
+APP-40318,text,age,pass,age 31 on 2026-12-01; min_age 12
+APP-40318,text,induction,fail,no IND-TEXT induction on record
+APP-40318,text,availability,pass,Wed 18:30-20:30 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (120 min)
+APP-40355,elec,area_open,pass,status open
+APP-40355,elec,age,pass,age 30 on 2026-12-01; min_age 12
+APP-40355,elec,induction,fail,no IND-ELEC induction on record
+APP-40355,elec,availability,pass,Sun 11:00-13:00 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (120 min)
+APP-41164,text,area_open,pass,status open
+APP-41164,text,age,pass,age 44 on 2026-12-01; min_age 12
+APP-41164,text,induction,fail,no IND-TEXT induction on record
+APP-41164,text,availability,pass,Wed 17:30-19:30 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (90 min)
+APP-41240,print3d,area_open,pass,status open
+APP-41240,print3d,age,pass,age 26 on 2026-12-01; min_age 12
+APP-41240,print3d,induction,fail,no IND-PRINT induction on record
+APP-41240,print3d,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (150 min)
+APP-41327,print3d,area_open,pass,status open
+APP-41327,print3d,age,pass,age 54 on 2026-12-01; min_age 12
+APP-41327,print3d,induction,fail,no IND-PRINT induction on record
+APP-41327,print3d,availability,pass,Sat 10:30-13:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-41928,text,area_open,pass,status open
+APP-41928,text,age,pass,age 39 on 2026-12-01; min_age 12
+APP-41928,text,induction,fail,no IND-TEXT induction on record
+APP-41928,text,availability,pass,Sun 10:00-12:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (120 min)
+APP-42171,wood,area_open,pass,status open
+APP-42171,wood,age,pass,age 48 on 2026-12-01; min_age 16
+APP-42171,wood,induction,fail,no IND-WOOD induction on record
+APP-42171,wood,availability,pass,Tue 18:00-21:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (180 min)
+APP-42211,print3d,area_open,pass,status open
+APP-42211,print3d,age,pass,age 43 on 2026-12-01; min_age 12
+APP-42211,print3d,induction,fail,no IND-PRINT induction on record
+APP-42211,print3d,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (150 min)
+APP-43224,elec,area_open,pass,status open
+APP-43224,elec,age,pass,age 49 on 2026-12-01; min_age 12
+APP-43224,elec,induction,fail,no IND-ELEC induction on record
+APP-43224,elec,availability,pass,Wed 17:30-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-43448,metal,area_open,pass,status open
+APP-43448,metal,age,pass,age 33 on 2026-12-01; min_age 18
+APP-43448,metal,induction,fail,no IND-METAL induction on record
+APP-43448,metal,availability,pass,Fri 20:30-23:00 Asia/Singapore overlaps Fri 18:00-21:00 Asia/Kolkata (150 min)
+APP-43745,elec,area_open,pass,status open
+APP-43745,elec,age,pass,age 32 on 2026-12-01; min_age 12
+APP-43745,elec,induction,pass,IND-ELEC completed 2026-07-01; valid until 2027-07-01
+APP-43745,elec,availability,pass,Mon 17:00-20:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (180 min)
+APP-44419,elec,area_open,pass,status open
+APP-44419,elec,age,pass,age 47 on 2026-12-01; min_age 12
+APP-44419,elec,induction,pass,IND-ELEC completed 2026-05-21; valid until 2027-05-21
+APP-44419,elec,availability,pass,Mon 17:30-20:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-45073,elec,area_open,pass,status open
+APP-45073,elec,age,unclear,age 15 on 2026-12-01; stated_age 19
+APP-45073,elec,induction,pass,IND-ELEC completed 2026-05-15; valid until 2027-05-15
+APP-45073,elec,availability,pass,Mon 16:00-18:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (60 min)
+APP-45161,wood,area_open,pass,status open
+APP-45161,wood,age,pass,age 49 on 2026-12-01; min_age 16
+APP-45161,wood,induction,fail,no IND-WOOD induction on record
+APP-45161,wood,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (180 min)
+APP-45418,metal,area_open,pass,status open
+APP-45418,metal,age,pass,age 22 on 2026-12-01; min_age 18
+APP-45418,metal,induction,fail,no IND-METAL induction on record
+APP-45418,metal,availability,pass,Fri 18:00-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-45688,wood,area_open,pass,status open
+APP-45688,wood,age,pass,age 40 on 2026-12-01; min_age 16
+APP-45688,wood,induction,fail,no IND-WOOD induction on record
+APP-45688,wood,availability,pass,Sat 10:00-12:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (120 min)
+APP-46201,text,area_open,pass,status open
+APP-46201,text,age,pass,age 45 on 2026-12-01; min_age 12
+APP-46201,text,induction,fail,no IND-TEXT induction on record
+APP-46201,text,availability,pass,Wed 18:00-21:00 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (180 min)
+APP-48805,elec,area_open,pass,status open
+APP-48805,elec,age,pass,age 35 on 2026-12-01; min_age 12
+APP-48805,elec,induction,fail,no IND-ELEC induction on record
+APP-48805,elec,availability,unclear,timezone missing
+APP-48812,elec,area_open,pass,status open
+APP-48812,elec,age,pass,age 50 on 2026-12-01; min_age 12
+APP-48812,elec,induction,fail,no IND-ELEC induction on record
+APP-48812,elec,availability,pass,Mon 11:00-13:00 Europe/London overlaps Mon 17:00-20:00 Asia/Kolkata (90 min)
+APP-49153,elec,area_open,pass,status open
+APP-49153,elec,age,pass,age 45 on 2026-12-01; min_age 12
+APP-49153,elec,induction,fail,no IND-ELEC induction on record
+APP-49153,elec,availability,pass,Wed 17:30-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-50106,elec,area_open,pass,status open
+APP-50106,elec,age,pass,age 44 on 2026-12-01; min_age 12
+APP-50106,elec,induction,pass,IND-ELEC completed 2026-07-24; valid until 2027-07-24
+APP-50106,elec,availability,pass,Wed 18:30-21:00 Asia/Singapore overlaps Wed 17:00-20:00 Asia/Kolkata (90 min)
+APP-50133,metal,area_open,pass,status open
+APP-50133,metal,age,pass,age 51 on 2026-12-01; min_age 18
+APP-50133,metal,induction,pass,IND-METAL completed 2026-07-10; valid until 2027-07-10
+APP-50133,metal,availability,pass,Fri 17:30-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-50390,elec,area_open,pass,status open
+APP-50390,elec,age,pass,age 29 on 2026-12-01; min_age 12
+APP-50390,elec,induction,pass,IND-ELEC completed 2026-06-03; valid until 2027-06-03
+APP-50390,elec,availability,pass,Wed 16:30-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-50390,text,area_open,pass,status open
+APP-50390,text,age,pass,age 29 on 2026-12-01; min_age 12
+APP-50390,text,induction,fail,no IND-TEXT induction on record
+APP-50390,text,availability,pass,Wed 18:30-21:30 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (150 min)
+APP-51489,elec,area_open,pass,status open
+APP-51489,elec,age,pass,age 45 on 2026-12-01; min_age 12
+APP-51489,elec,induction,fail,no IND-ELEC induction on record
+APP-51489,elec,availability,pass,Sun 11:00-14:00 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-52059,wood,area_open,pass,status open
+APP-52059,wood,age,pass,age 37 on 2026-12-01; min_age 16
+APP-52059,wood,induction,fail,no IND-WOOD induction on record
+APP-52059,wood,availability,pass,Sat 09:30-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-52161,elec,area_open,pass,status open
+APP-52161,elec,age,pass,age 20 on 2026-12-01; min_age 12
+APP-52161,elec,induction,fail,no IND-ELEC induction on record
+APP-52161,elec,availability,pass,Mon 16:00-19:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-52161,text,area_open,pass,status open
+APP-52161,text,age,pass,age 20 on 2026-12-01; min_age 12
+APP-52161,text,induction,pass,IND-TEXT completed 2026-08-15; valid until 2027-08-15
+APP-52161,text,availability,pass,Sun 09:30-12:30 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (150 min)
+APP-52200,metal,area_open,pass,status open
+APP-52200,metal,age,pass,age 28 on 2026-12-01; min_age 18
+APP-52200,metal,induction,fail,no IND-METAL induction on record
+APP-52200,metal,availability,pass,Fri 17:00-19:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (60 min)
+APP-52206,text,area_open,pass,status open
+APP-52206,text,age,pass,age 25 on 2026-12-01; min_age 12
+APP-52206,text,induction,fail,no IND-TEXT induction on record
+APP-52206,text,availability,pass,Sun 09:30-12:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (120 min)
+APP-52262,elec,area_open,pass,status open
+APP-52262,elec,age,pass,age 52 on 2026-12-01; min_age 12
+APP-52262,elec,induction,pass,IND-ELEC completed 2026-06-03; valid until 2027-06-03
+APP-52262,elec,availability,pass,Sun 11:00-14:00 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-52397,elec,area_open,pass,status open
+APP-52397,elec,age,pass,age 35 on 2026-12-01; min_age 12
+APP-52397,elec,induction,fail,no IND-ELEC induction on record
+APP-52397,elec,availability,pass,Wed 17:00-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-52647,print3d,area_open,pass,status open
+APP-52647,print3d,age,pass,age 32 on 2026-12-01; min_age 12
+APP-52647,print3d,induction,fail,no IND-PRINT induction on record
+APP-52647,print3d,availability,pass,Sat 05:00-07:00 Europe/London overlaps Sat 10:00-14:00 Asia/Kolkata (120 min)
+APP-52651,elec,area_open,pass,status open
+APP-52651,elec,age,pass,age 48 on 2026-12-01; min_age 12
+APP-52651,elec,induction,pass,IND-ELEC completed 2026-08-26; valid until 2027-08-26
+APP-52651,elec,availability,pass,Wed 17:30-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-52884,metal,area_open,pass,status open
+APP-52884,metal,age,pass,age 20 on 2026-12-01; min_age 18
+APP-52884,metal,induction,fail,no IND-METAL induction on record
+APP-52884,metal,availability,pass,Sat 14:00-16:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-53833,elec,area_open,pass,status open
+APP-53833,elec,age,pass,age 32 on 2026-12-01; min_age 12
+APP-53833,elec,induction,fail,no IND-ELEC induction on record
+APP-53833,elec,availability,pass,Mon 17:30-20:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-54435,metal,area_open,pass,status open
+APP-54435,metal,age,pass,age 47 on 2026-12-01; min_age 18
+APP-54435,metal,induction,fail,no IND-METAL induction on record
+APP-54435,metal,availability,pass,Sat 14:30-17:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (180 min)
+APP-54708,wood,area_open,pass,status open
+APP-54708,wood,age,pass,age 38 on 2026-12-01; min_age 16
+APP-54708,wood,induction,fail,no IND-WOOD induction on record
+APP-54708,wood,availability,pass,Sat 09:00-11:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (90 min)
+APP-55139,print3d,area_open,pass,status open
+APP-55139,print3d,age,pass,age 34 on 2026-12-01; min_age 12
+APP-55139,print3d,induction,fail,no IND-PRINT induction on record
+APP-55139,print3d,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-55139,wood,area_open,pass,status open
+APP-55139,wood,age,pass,age 34 on 2026-12-01; min_age 16
+APP-55139,wood,induction,fail,no IND-WOOD induction on record
+APP-55139,wood,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (180 min)
+APP-55149,text,area_open,pass,status open
+APP-55149,text,age,pass,age 52 on 2026-12-01; min_age 12
+APP-55149,text,induction,fail,no IND-TEXT induction on record
+APP-55149,text,availability,pass,Sun 10:00-12:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (120 min)
+APP-55600,text,area_open,pass,status open
+APP-55600,text,age,pass,age 47 on 2026-12-01; min_age 12
+APP-55600,text,induction,fail,no IND-TEXT induction on record
+APP-55600,text,availability,pass,Wed 18:00-20:30 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (150 min)
+APP-55600,wood,area_open,pass,status open
+APP-55600,wood,age,pass,age 47 on 2026-12-01; min_age 16
+APP-55600,wood,induction,fail,no IND-WOOD induction on record
+APP-55600,wood,availability,pass,Tue 17:30-20:30 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (150 min)
+APP-56378,elec,area_open,pass,status open
+APP-56378,elec,age,pass,age 48 on 2026-12-01; min_age 12
+APP-56378,elec,induction,fail,no IND-ELEC induction on record
+APP-56378,elec,availability,pass,Sun 11:00-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-56644,elec,area_open,pass,status open
+APP-56644,elec,age,pass,age 43 on 2026-12-01; min_age 12
+APP-56644,elec,induction,fail,no IND-ELEC induction on record
+APP-56644,elec,availability,pass,Wed 17:00-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (180 min)
+APP-57681,elec,area_open,pass,status open
+APP-57681,elec,age,pass,age 34 on 2026-12-01; min_age 12
+APP-57681,elec,induction,fail,no IND-ELEC induction on record
+APP-57681,elec,availability,pass,Sun 10:30-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-58016,wood,area_open,pass,status open
+APP-58016,wood,age,pass,age 47 on 2026-12-01; min_age 16
+APP-58016,wood,induction,pass,IND-WOOD completed 2026-04-21; valid until 2027-04-21
+APP-58016,wood,availability,pass,Sat 08:30-10:30 Asia/Dubai overlaps Sat 10:00-16:00 Asia/Kolkata (120 min)
+APP-58709,elec,area_open,pass,status open
+APP-58709,elec,age,pass,age 22 on 2026-12-01; min_age 12
+APP-58709,elec,induction,pass,IND-ELEC completed 2026-07-13; valid until 2027-07-13
+APP-58709,elec,availability,pass,Wed 16:30-18:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (90 min)
+APP-58814,elec,area_open,pass,status open
+APP-58814,elec,age,pass,age 41 on 2026-12-01; min_age 12
+APP-58814,elec,induction,pass,IND-ELEC completed 2026-10-18; valid until 2027-10-18
+APP-58814,elec,availability,pass,Wed 17:30-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-58814,text,area_open,pass,status open
+APP-58814,text,age,pass,age 41 on 2026-12-01; min_age 12
+APP-58814,text,induction,fail,no IND-TEXT induction on record
+APP-58814,text,availability,pass,Wed 17:30-19:30 Asia/Kolkata overlaps Wed 18:00-21:00 Asia/Kolkata (90 min)
+APP-58848,elec,area_open,pass,status open
+APP-58848,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-58848,elec,induction,fail,no IND-ELEC induction on record
+APP-58848,elec,availability,fail,best overlap 0 min
+APP-59516,elec,area_open,pass,status open
+APP-59516,elec,age,pass,age 47 on 2026-12-01; min_age 12
+APP-59516,elec,induction,pass,IND-ELEC completed 2025-12-10; valid until 2026-12-10
+APP-59516,elec,availability,pass,Mon 17:00-19:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-59520,metal,area_open,pass,status open
+APP-59520,metal,age,pass,age 37 on 2026-12-01; min_age 18
+APP-59520,metal,induction,fail,no IND-METAL induction on record
+APP-59520,metal,availability,pass,Fri 12:30-15:30 Europe/London overlaps Fri 18:00-21:00 Asia/Kolkata (180 min)
+APP-59520,print3d,area_open,pass,status open
+APP-59520,print3d,age,pass,age 37 on 2026-12-01; min_age 12
+APP-59520,print3d,induction,fail,no IND-PRINT induction on record
+APP-59520,print3d,availability,pass,Thu 09:30-12:00 Europe/London overlaps Thu 16:00-20:00 Asia/Kolkata (90 min)
+APP-59875,print3d,area_open,pass,status open
+APP-59875,print3d,age,pass,age 45 on 2026-12-01; min_age 12
+APP-59875,print3d,induction,fail,no IND-PRINT induction on record
+APP-59875,print3d,availability,pass,Thu 15:30-18:30 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (150 min)
+APP-59875,wood,area_open,pass,status open
+APP-59875,wood,age,pass,age 45 on 2026-12-01; min_age 16
+APP-59875,wood,induction,fail,no IND-WOOD induction on record
+APP-59875,wood,availability,pass,Tue 18:00-20:30 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (150 min)
+APP-59991,elec,area_open,pass,status open
+APP-59991,elec,age,pass,age 50 on 2026-12-01; min_age 12
+APP-59991,elec,induction,pass,IND-ELEC completed 2026-08-19; valid until 2027-08-19
+APP-59991,elec,availability,pass,Wed 17:00-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (180 min)
+APP-60087,elec,area_open,pass,status open
+APP-60087,elec,age,pass,age 37 on 2026-12-01; min_age 12
+APP-60087,elec,induction,fail,no IND-ELEC induction on record
+APP-60087,elec,availability,pass,Mon 16:00-18:00 Asia/Dubai overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-60622,metal,area_open,pass,status open
+APP-60622,metal,age,pass,age 24 on 2026-12-01; min_age 18
+APP-60622,metal,induction,fail,no IND-METAL induction on record
+APP-60622,metal,availability,pass,Fri 18:00-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-61010,elec,area_open,pass,status open
+APP-61010,elec,age,pass,age 40 on 2026-12-01; min_age 12
+APP-61010,elec,induction,fail,no IND-ELEC induction on record
+APP-61010,elec,availability,pass,Wed 16:30-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-61534,wood,area_open,pass,status open
+APP-61534,wood,age,pass,age 42 on 2026-12-01; min_age 16
+APP-61534,wood,induction,fail,no IND-WOOD induction on record
+APP-61534,wood,availability,pass,Tue 18:00-20:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-62005,print3d,area_open,pass,status open
+APP-62005,print3d,age,pass,age 20 on 2026-12-01; min_age 12
+APP-62005,print3d,induction,fail,no IND-PRINT induction on record
+APP-62005,print3d,availability,pass,Sat 10:00-12:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (120 min)
+APP-62259,elec,area_open,pass,status open
+APP-62259,elec,age,pass,age 45 on 2026-12-01; min_age 12
+APP-62259,elec,induction,fail,no IND-ELEC induction on record
+APP-62259,elec,availability,pass,Sun 10:00-13:00 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (120 min)
+APP-62259,text,area_open,pass,status open
+APP-62259,text,age,pass,age 45 on 2026-12-01; min_age 12
+APP-62259,text,induction,pass,IND-TEXT completed 2026-03-18; valid until 2027-03-18
+APP-62259,text,availability,pass,Sun 10:00-13:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (180 min)
+APP-62513,text,area_open,pass,status open
+APP-62513,text,age,pass,age 48 on 2026-12-01; min_age 12
+APP-62513,text,induction,fail,no IND-TEXT induction on record
+APP-62513,text,availability,unclear,timezone missing
+APP-62653,elec,area_open,pass,status open
+APP-62653,elec,age,pass,age 52 on 2026-12-01; min_age 12
+APP-62653,elec,induction,pass,IND-ELEC completed 2026-06-24; valid until 2027-06-24
+APP-62653,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-62677,print3d,area_open,pass,status open
+APP-62677,print3d,age,pass,age 15 on 2026-12-01; min_age 12; guardian_below 16; guardian named
+APP-62677,print3d,induction,fail,no IND-PRINT induction on record
+APP-62677,print3d,availability,pass,Sat 09:30-11:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (90 min)
+APP-63923,elec,area_open,pass,status open
+APP-63923,elec,age,pass,age 25 on 2026-12-01; min_age 12
+APP-63923,elec,induction,fail,no IND-ELEC induction on record
+APP-63923,elec,availability,pass,Wed 19:00-22:00 Asia/Singapore overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-65114,elec,area_open,pass,status open
+APP-65114,elec,age,pass,age 54 on 2026-12-01; min_age 12
+APP-65114,elec,induction,fail,no IND-ELEC induction on record
+APP-65114,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-65373,elec,area_open,pass,status open
+APP-65373,elec,age,pass,age 32 on 2026-12-01; min_age 12
+APP-65373,elec,induction,fail,no IND-ELEC induction on record
+APP-65373,elec,availability,pass,Wed 17:00-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-65488,elec,area_open,pass,status open
+APP-65488,elec,age,pass,age 53 on 2026-12-01; min_age 12
+APP-65488,elec,induction,fail,no IND-ELEC induction on record
+APP-65488,elec,availability,pass,Sun 09:00-12:00 Asia/Dubai overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-65921,print3d,area_open,pass,status open
+APP-65921,print3d,age,pass,age 23 on 2026-12-01; min_age 12
+APP-65921,print3d,induction,fail,no IND-PRINT induction on record
+APP-65921,print3d,availability,pass,Thu 16:00-18:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (120 min)
+APP-65921,text,area_open,pass,status open
+APP-65921,text,age,pass,age 23 on 2026-12-01; min_age 12
+APP-65921,text,induction,fail,no IND-TEXT induction on record
+APP-65921,text,availability,pass,Sun 09:00-12:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (120 min)
+APP-66319,elec,area_open,pass,status open
+APP-66319,elec,age,pass,age 24 on 2026-12-01; min_age 12
+APP-66319,elec,induction,pass,IND-ELEC completed 2026-10-06; valid until 2027-10-06
+APP-66319,elec,availability,pass,Wed 17:00-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (180 min)
+APP-66664,metal,area_open,pass,status open
+APP-66664,metal,age,pass,age 41 on 2026-12-01; min_age 18
+APP-66664,metal,induction,fail,no IND-METAL induction on record
+APP-66664,metal,availability,pass,Fri 18:00-21:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (180 min)
+APP-66855,elec,area_open,pass,status open
+APP-66855,elec,age,pass,age 19 on 2026-12-01; min_age 12
+APP-66855,elec,induction,pass,IND-ELEC completed 2026-01-08; valid until 2027-01-08
+APP-66855,elec,availability,pass,Sun 11:30-14:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-66886,metal,area_open,pass,status open
+APP-66886,metal,age,pass,age 22 on 2026-12-01; min_age 18
+APP-66886,metal,induction,fail,no IND-METAL induction on record
+APP-66886,metal,availability,pass,Sat 13:00-16:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-66886,print3d,area_open,pass,status open
+APP-66886,print3d,age,pass,age 22 on 2026-12-01; min_age 12
+APP-66886,print3d,induction,fail,no IND-PRINT induction on record
+APP-66886,print3d,availability,pass,Sat 09:00-12:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (120 min)
+APP-66903,elec,area_open,pass,status open
+APP-66903,elec,age,pass,age 40 on 2026-12-01; min_age 12
+APP-66903,elec,induction,fail,no IND-ELEC induction on record
+APP-66903,elec,availability,pass,Mon 17:30-19:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-66903,metal,area_open,pass,status open
+APP-66903,metal,age,pass,age 40 on 2026-12-01; min_age 18
+APP-66903,metal,induction,fail,no IND-METAL induction on record
+APP-66903,metal,availability,pass,Fri 18:00-20:30 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (150 min)
+APP-67169,elec,area_open,pass,status open
+APP-67169,elec,age,pass,age 35 on 2026-12-01; min_age 12
+APP-67169,elec,induction,fail,no IND-ELEC induction on record
+APP-67169,elec,availability,pass,Mon 17:30-20:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-67519,print3d,area_open,pass,status open
+APP-67519,print3d,age,pass,age 51 on 2026-12-01; min_age 12
+APP-67519,print3d,induction,pass,IND-PRINT completed 2026-06-24; valid until 2027-06-24
+APP-67519,print3d,availability,pass,Thu 19:00-21:00 Asia/Singapore overlaps Thu 16:00-20:00 Asia/Kolkata (120 min)
+APP-67519,text,area_open,pass,status open
+APP-67519,text,age,pass,age 51 on 2026-12-01; min_age 12
+APP-67519,text,induction,fail,no IND-TEXT induction on record
+APP-67519,text,availability,pass,Sun 12:00-14:00 Asia/Singapore overlaps Sun 10:00-13:00 Asia/Kolkata (90 min)
+APP-68489,elec,area_open,pass,status open
+APP-68489,elec,age,pass,age 50 on 2026-12-01; min_age 12
+APP-68489,elec,induction,fail,no IND-ELEC induction on record
+APP-68489,elec,availability,pass,Wed 11:00-13:30 Europe/London overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-68739,elec,area_open,pass,status open
+APP-68739,elec,age,pass,age 46 on 2026-12-01; min_age 12
+APP-68739,elec,induction,fail,no IND-ELEC induction on record
+APP-68739,elec,availability,pass,Wed 16:30-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-68760,elec,area_open,pass,status open
+APP-68760,elec,age,pass,age 52 on 2026-12-01; min_age 12
+APP-68760,elec,induction,pass,IND-ELEC completed 2026-05-07; valid until 2027-05-07
+APP-68760,elec,availability,pass,Wed 19:00-21:30 Asia/Singapore overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-68760,print3d,area_open,pass,status open
+APP-68760,print3d,age,pass,age 52 on 2026-12-01; min_age 12
+APP-68760,print3d,induction,pass,IND-PRINT completed 2026-11-02; valid until 2027-11-02
+APP-68760,print3d,availability,pass,Sat 12:30-15:30 Asia/Singapore overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-69137,metal,area_open,pass,status open
+APP-69137,metal,age,pass,age 46 on 2026-12-01; min_age 18
+APP-69137,metal,induction,fail,no IND-METAL induction on record
+APP-69137,metal,availability,pass,Sat 14:30-17:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (150 min)
+APP-69456,wood,area_open,pass,status open
+APP-69456,wood,age,pass,age 48 on 2026-12-01; min_age 16
+APP-69456,wood,induction,fail,no IND-WOOD induction on record
+APP-69456,wood,availability,pass,Sat 09:00-11:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (60 min)
+APP-69611,print3d,area_open,pass,status open
+APP-69611,print3d,age,pass,age 27 on 2026-12-01; min_age 12
+APP-69611,print3d,induction,pass,IND-PRINT completed 2026-03-24; valid until 2027-03-24
+APP-69611,print3d,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-70417,wood,area_open,pass,status open
+APP-70417,wood,age,pass,age 17 on 2026-12-01; min_age 16; guardian_below 18; guardian named
+APP-70417,wood,induction,fail,no IND-WOOD induction on record
+APP-70417,wood,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-70670,elec,area_open,pass,status open
+APP-70670,elec,age,pass,age 19 on 2026-12-01; min_age 12
+APP-70670,elec,induction,pass,IND-ELEC completed 2026-08-04; valid until 2027-08-04
+APP-70670,elec,availability,pass,Sun 10:30-12:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (90 min)
+APP-71737,elec,area_open,pass,status open
+APP-71737,elec,age,pass,age 30 on 2026-12-01; min_age 12
+APP-71737,elec,induction,fail,no IND-ELEC induction on record
+APP-71737,elec,availability,pass,Wed 10:30-13:30 Europe/London overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-72420,elec,area_open,pass,status open
+APP-72420,elec,age,pass,age 49 on 2026-12-01; min_age 12
+APP-72420,elec,induction,fail,no IND-ELEC induction on record
+APP-72420,elec,availability,pass,Mon 17:30-19:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-72578,elec,area_open,pass,status open
+APP-72578,elec,age,pass,age 42 on 2026-12-01; min_age 12
+APP-72578,elec,induction,fail,no IND-ELEC induction on record
+APP-72578,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-72578,metal,area_open,pass,status open
+APP-72578,metal,age,pass,age 42 on 2026-12-01; min_age 18
+APP-72578,metal,induction,fail,no IND-METAL induction on record
+APP-72578,metal,availability,pass,Fri 17:30-20:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-73207,wood,area_open,pass,status open
+APP-73207,wood,age,pass,age 22 on 2026-12-01; min_age 16
+APP-73207,wood,induction,fail,no IND-WOOD induction on record
+APP-73207,wood,availability,pass,Tue 12:30-15:30 Europe/London overlaps Tue 18:00-21:00 Asia/Kolkata (180 min)
+APP-73296,elec,area_open,pass,status open
+APP-73296,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-73296,elec,induction,pass,IND-ELEC completed 2026-03-19; valid until 2027-03-19
+APP-73296,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-73351,metal,area_open,pass,status open
+APP-73351,metal,age,pass,age 32 on 2026-12-01; min_age 18
+APP-73351,metal,induction,fail,no IND-METAL induction on record
+APP-73351,metal,availability,pass,Sat 13:00-15:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (60 min)
+APP-73741,elec,area_open,pass,status open
+APP-73741,elec,age,pass,age 48 on 2026-12-01; min_age 12
+APP-73741,elec,induction,fail,no IND-ELEC induction on record
+APP-73741,elec,availability,pass,Sun 11:30-14:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-73851,text,area_open,pass,status open
+APP-73851,text,age,pass,age 31 on 2026-12-01; min_age 12
+APP-73851,text,induction,fail,no IND-TEXT induction on record
+APP-73851,text,availability,pass,Sun 10:00-13:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (180 min)
+APP-74638,print3d,area_open,pass,status open
+APP-74638,print3d,age,pass,age 44 on 2026-12-01; min_age 12
+APP-74638,print3d,induction,fail,no IND-PRINT induction on record
+APP-74638,print3d,availability,pass,Thu 15:30-18:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (120 min)
+APP-76235,elec,area_open,pass,status open
+APP-76235,elec,age,pass,age 36 on 2026-12-01; min_age 12
+APP-76235,elec,induction,fail,no IND-ELEC induction on record
+APP-76235,elec,availability,pass,Sun 11:00-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-76235,wood,area_open,pass,status open
+APP-76235,wood,age,pass,age 36 on 2026-12-01; min_age 16
+APP-76235,wood,induction,pass,IND-WOOD completed 2026-04-13; valid until 2027-04-13
+APP-76235,wood,availability,pass,Tue 18:00-20:30 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (150 min)
+APP-76261,elec,area_open,pass,status open
+APP-76261,elec,age,pass,age 43 on 2026-12-01; min_age 12
+APP-76261,elec,induction,fail,no IND-ELEC induction on record
+APP-76261,elec,availability,pass,Mon 17:00-19:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-76574,elec,area_open,pass,status open
+APP-76574,elec,age,pass,age 30 on 2026-12-01; min_age 12
+APP-76574,elec,induction,pass,IND-ELEC completed 2026-03-13; valid until 2027-03-13
+APP-76574,elec,availability,pass,Wed 17:30-20:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-77431,elec,area_open,pass,status open
+APP-77431,elec,age,pass,age 52 on 2026-12-01; min_age 12
+APP-77431,elec,induction,fail,no IND-ELEC induction on record
+APP-77431,elec,availability,pass,Sun 11:00-14:00 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (180 min)
+APP-77995,elec,area_open,pass,status open
+APP-77995,elec,age,pass,age 42 on 2026-12-01; min_age 12
+APP-77995,elec,induction,fail,no IND-ELEC induction on record
+APP-77995,elec,availability,pass,Sun 11:30-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (120 min)
+APP-79759,elec,area_open,pass,status open
+APP-79759,elec,age,pass,age 55 on 2026-12-01; min_age 12
+APP-79759,elec,induction,fail,no IND-ELEC induction on record
+APP-79759,elec,availability,pass,Sun 10:00-13:00 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (120 min)
+APP-80491,wood,area_open,pass,status open
+APP-80491,wood,age,pass,age 52 on 2026-12-01; min_age 16
+APP-80491,wood,induction,pass,IND-WOOD completed 2026-04-23; valid until 2027-04-23
+APP-80491,wood,availability,pass,Tue 18:00-20:30 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (150 min)
+APP-80764,metal,area_open,pass,status open
+APP-80764,metal,age,pass,age 54 on 2026-12-01; min_age 18
+APP-80764,metal,induction,fail,no IND-METAL induction on record
+APP-80764,metal,availability,pass,Sat 17:00-19:00 Asia/Singapore overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-81625,elec,area_open,pass,status open
+APP-81625,elec,age,pass,age 54 on 2026-12-01; min_age 12
+APP-81625,elec,induction,pass,IND-ELEC completed 2026-09-28; valid until 2027-09-28
+APP-81625,elec,availability,pass,Mon 17:00-20:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (180 min)
+APP-81625,wood,area_open,pass,status open
+APP-81625,wood,age,pass,age 54 on 2026-12-01; min_age 16
+APP-81625,wood,induction,fail,no IND-WOOD induction on record
+APP-81625,wood,availability,pass,Tue 17:00-20:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-82705,text,area_open,pass,status open
+APP-82705,text,age,pass,age 47 on 2026-12-01; min_age 12
+APP-82705,text,induction,fail,no IND-TEXT induction on record
+APP-82705,text,availability,pass,Sun 09:00-12:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (120 min)
+APP-82732,elec,area_open,pass,status open
+APP-82732,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-82732,elec,induction,fail,no IND-ELEC induction on record
+APP-82732,elec,availability,pass,Sun 10:30-12:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (90 min)
+APP-83421,elec,area_open,pass,status open
+APP-83421,elec,age,pass,age 52 on 2026-12-01; min_age 12
+APP-83421,elec,induction,fail,no IND-ELEC induction on record
+APP-83421,elec,availability,pass,Mon 17:00-19:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-83421,metal,area_open,pass,status open
+APP-83421,metal,age,pass,age 52 on 2026-12-01; min_age 18
+APP-83421,metal,induction,fail,no IND-METAL induction on record
+APP-83421,metal,availability,pass,Sat 14:00-16:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (150 min)
+APP-83491,print3d,area_open,pass,status open
+APP-83491,print3d,age,pass,age 50 on 2026-12-01; min_age 12
+APP-83491,print3d,induction,pass,IND-PRINT completed 2026-02-03; valid until 2027-02-03
+APP-83491,print3d,availability,pass,Sat 12:30-15:30 Asia/Singapore overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-83531,print3d,area_open,pass,status open
+APP-83531,print3d,age,pass,age 27 on 2026-12-01; min_age 12
+APP-83531,print3d,induction,fail,no IND-PRINT induction on record
+APP-83531,print3d,availability,pass,Sat 09:00-11:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (90 min)
+APP-84154,print3d,area_open,pass,status open
+APP-84154,print3d,age,pass,age 34 on 2026-12-01; min_age 12
+APP-84154,print3d,induction,fail,no IND-PRINT induction on record
+APP-84154,print3d,availability,pass,Thu 15:00-17:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (60 min)
+APP-84327,elec,area_open,pass,status open
+APP-84327,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-84327,elec,induction,fail,no IND-ELEC induction on record
+APP-84327,elec,availability,pass,Wed 16:00-18:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (60 min)
+APP-84327,metal,area_open,pass,status open
+APP-84327,metal,age,pass,age 23 on 2026-12-01; min_age 18
+APP-84327,metal,induction,fail,no IND-METAL induction on record
+APP-84327,metal,availability,pass,Sat 13:30-15:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (90 min)
+APP-84400,wood,area_open,pass,status open
+APP-84400,wood,age,pass,age 21 on 2026-12-01; min_age 16
+APP-84400,wood,induction,fail,no IND-WOOD induction on record
+APP-84400,wood,availability,pass,Tue 18:00-21:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (180 min)
+APP-85552,elec,area_open,pass,status open
+APP-85552,elec,age,pass,age 23 on 2026-12-01; min_age 12
+APP-85552,elec,induction,fail,no IND-ELEC induction on record
+APP-85552,elec,availability,pass,Wed 17:00-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-86459,metal,area_open,pass,status open
+APP-86459,metal,age,pass,age 29 on 2026-12-01; min_age 18
+APP-86459,metal,induction,fail,no IND-METAL induction on record
+APP-86459,metal,availability,pass,Sat 13:00-16:00 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-86729,wood,area_open,pass,status open
+APP-86729,wood,age,fail,age 17 on 2026-12-01; min_age 16; guardian_below 18; no guardian named
+APP-86729,wood,induction,pass,IND-WOOD completed 2026-02-18; valid until 2027-02-18
+APP-86729,wood,availability,pass,Sat 10:00-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (150 min)
+APP-87068,elec,area_open,pass,status open
+APP-87068,elec,age,pass,age 47 on 2026-12-01; min_age 12
+APP-87068,elec,induction,pass,IND-ELEC completed 2026-10-07; valid until 2027-10-07
+APP-87068,elec,availability,pass,Wed 17:30-20:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-88973,text,area_open,pass,status open
+APP-88973,text,age,pass,age 51 on 2026-12-01; min_age 12
+APP-88973,text,induction,pass,IND-TEXT completed 2026-11-01; valid until 2027-11-01
+APP-88973,text,availability,pass,Sun 09:00-11:30 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (90 min)
+APP-89201,elec,area_open,pass,status open
+APP-89201,elec,age,pass,age 49 on 2026-12-01; min_age 12
+APP-89201,elec,induction,fail,no IND-ELEC induction on record
+APP-89201,elec,availability,pass,Wed 16:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-89616,laser,area_open,fail,status closed
+APP-89734,elec,area_open,pass,status open
+APP-89734,elec,age,pass,age 26 on 2026-12-01; min_age 12
+APP-89734,elec,induction,pass,IND-ELEC completed 2026-07-02; valid until 2027-07-02
+APP-89734,elec,availability,pass,Mon 17:00-20:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (180 min)
+APP-90006,wood,area_open,pass,status open
+APP-90006,wood,age,pass,age 47 on 2026-12-01; min_age 16
+APP-90006,wood,induction,pass,IND-WOOD completed 2026-03-11; valid until 2027-03-11
+APP-90006,wood,availability,pass,Tue 18:00-20:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-90261,elec,area_open,pass,status open
+APP-90261,elec,age,pass,age 53 on 2026-12-01; min_age 12
+APP-90261,elec,induction,fail,no IND-ELEC induction on record
+APP-90261,elec,availability,pass,Mon 19:00-21:30 Asia/Singapore overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-90272,elec,area_open,pass,status open
+APP-90272,elec,age,pass,age 45 on 2026-12-01; min_age 12
+APP-90272,elec,induction,fail,no IND-ELEC induction on record
+APP-90272,elec,availability,pass,Wed 17:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-91680,metal,area_open,pass,status open
+APP-91680,metal,age,pass,age 38 on 2026-12-01; min_age 18
+APP-91680,metal,induction,fail,no IND-METAL induction on record
+APP-91680,metal,availability,pass,Sat 13:00-15:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (90 min)
+APP-91732,elec,area_open,pass,status open
+APP-91732,elec,age,pass,age 27 on 2026-12-01; min_age 12
+APP-91732,elec,induction,fail,no IND-ELEC induction on record
+APP-91732,elec,availability,pass,Sun 11:00-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-91732,wood,area_open,pass,status open
+APP-91732,wood,age,pass,age 27 on 2026-12-01; min_age 16
+APP-91732,wood,induction,pass,IND-WOOD completed 2026-08-20; valid until 2027-08-20
+APP-91732,wood,availability,pass,Sat 10:30-12:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (120 min)
+APP-91888,elec,area_open,pass,status open
+APP-91888,elec,age,pass,age 48 on 2026-12-01; min_age 12
+APP-91888,elec,induction,fail,no IND-ELEC induction on record
+APP-91888,elec,availability,pass,Wed 12:00-14:30 Europe/London overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-91888,metal,area_open,pass,status open
+APP-91888,metal,age,pass,age 48 on 2026-12-01; min_age 18
+APP-91888,metal,induction,fail,no IND-METAL induction on record
+APP-91888,metal,availability,pass,Fri 12:30-14:30 Europe/London overlaps Fri 18:00-21:00 Asia/Kolkata (120 min)
+APP-92177,metal,area_open,pass,status open
+APP-92177,metal,age,pass,age 24 on 2026-12-01; min_age 18
+APP-92177,metal,induction,fail,no IND-METAL induction on record
+APP-92177,metal,availability,pass,Sat 14:00-16:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (150 min)
+APP-92177,text,area_open,pass,status open
+APP-92177,text,age,pass,age 24 on 2026-12-01; min_age 12
+APP-92177,text,induction,pass,IND-TEXT completed 2026-11-08; valid until 2027-11-08
+APP-92177,text,availability,pass,Sun 10:00-13:00 Asia/Kolkata overlaps Sun 10:00-13:00 Asia/Kolkata (180 min)
+APP-92448,print3d,area_open,pass,status open
+APP-92448,print3d,age,pass,age 42 on 2026-12-01; min_age 12
+APP-92448,print3d,induction,pass,IND-PRINT completed 2026-06-20; valid until 2027-06-20
+APP-92448,print3d,availability,pass,Thu 18:30-21:00 Asia/Singapore overlaps Thu 16:00-20:00 Asia/Kolkata (150 min)
+APP-92448,text,area_open,pass,status open
+APP-92448,text,age,pass,age 42 on 2026-12-01; min_age 12
+APP-92448,text,induction,pass,IND-TEXT completed 2026-10-31; valid until 2027-10-31
+APP-92448,text,availability,pass,Sun 13:00-15:30 Asia/Singapore overlaps Sun 10:00-13:00 Asia/Kolkata (150 min)
+APP-92817,elec,area_open,pass,status open
+APP-92817,elec,age,pass,age 13 on 2026-12-01; min_age 12; guardian_below 16; guardian named
+APP-92817,elec,induction,fail,no IND-ELEC induction on record
+APP-92817,elec,availability,pass,Mon 16:00-19:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-95184,wood,area_open,pass,status open
+APP-95184,wood,age,pass,age 22 on 2026-12-01; min_age 16
+APP-95184,wood,induction,pass,IND-WOOD completed 2026-05-25; valid until 2027-05-25
+APP-95184,wood,availability,pass,Sat 10:30-13:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (180 min)
+APP-95288,elec,area_open,pass,status open
+APP-95288,elec,age,pass,age 42 on 2026-12-01; min_age 12
+APP-95288,elec,induction,pass,IND-ELEC completed 2026-08-11; valid until 2027-08-11
+APP-95288,elec,availability,pass,Sun 05:00-07:00 Europe/London overlaps Sun 11:00-15:00 Asia/Kolkata (90 min)
+APP-96104,wood,area_open,pass,status open
+APP-96104,wood,age,pass,age 31 on 2026-12-01; min_age 16
+APP-96104,wood,induction,pass,IND-WOOD completed 2026-11-03; valid until 2027-11-03
+APP-96104,wood,availability,pass,Tue 17:30-20:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-96180,elec,area_open,pass,status open
+APP-96180,elec,age,pass,age 29 on 2026-12-01; min_age 12
+APP-96180,elec,induction,pass,IND-ELEC completed 2026-07-31; valid until 2027-07-31
+APP-96180,elec,availability,pass,Wed 17:00-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (150 min)
+APP-96233,elec,area_open,pass,status open
+APP-96233,elec,age,pass,age 50 on 2026-12-01; min_age 12
+APP-96233,elec,induction,fail,no IND-ELEC induction on record
+APP-96233,elec,availability,pass,Sun 10:00-12:30 Asia/Dubai overlaps Sun 11:00-15:00 Asia/Kolkata (150 min)
+APP-96792,elec,area_open,pass,status open
+APP-96792,elec,age,pass,age 32 on 2026-12-01; min_age 12
+APP-96792,elec,induction,pass,IND-ELEC completed 2026-11-07; valid until 2027-11-07
+APP-96792,elec,availability,pass,Wed 16:00-19:00 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-96973,metal,area_open,pass,status open
+APP-96973,metal,age,pass,age 38 on 2026-12-01; min_age 18
+APP-96973,metal,induction,fail,no IND-METAL induction on record
+APP-96973,metal,availability,pass,Sat 14:30-16:30 Asia/Kolkata overlaps Sat 14:00-18:00 Asia/Kolkata (120 min)
+APP-97163,wood,area_open,pass,status open
+APP-97163,wood,age,pass,age 34 on 2026-12-01; min_age 16
+APP-97163,wood,induction,pass,IND-WOOD completed 2026-01-17; valid until 2027-01-17
+APP-97163,wood,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (180 min)
+APP-97537,elec,area_open,pass,status open
+APP-97537,elec,age,pass,age 41 on 2026-12-01; min_age 12
+APP-97537,elec,induction,fail,no IND-ELEC induction on record
+APP-97537,elec,availability,pass,Wed 17:30-19:30 Asia/Kolkata overlaps Wed 17:00-20:00 Asia/Kolkata (120 min)
+APP-97537,print3d,area_open,pass,status open
+APP-97537,print3d,age,pass,age 41 on 2026-12-01; min_age 12
+APP-97537,print3d,induction,fail,no IND-PRINT induction on record
+APP-97537,print3d,availability,pass,Sat 09:00-12:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (120 min)
+APP-97737,elec,area_open,pass,status open
+APP-97737,elec,age,pass,age 37 on 2026-12-01; min_age 12
+APP-97737,elec,induction,fail,IND-ELEC completed 2025-11-28; expired on 2026-11-28
+APP-97737,elec,availability,pass,Mon 17:00-20:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (180 min)
+APP-98719,print3d,area_open,pass,status open
+APP-98719,print3d,age,pass,age 40 on 2026-12-01; min_age 12
+APP-98719,print3d,induction,pass,IND-PRINT completed 2026-05-06; valid until 2027-05-06
+APP-98719,print3d,availability,pass,Sat 09:00-11:30 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (90 min)
+APP-98719,wood,area_open,pass,status open
+APP-98719,wood,age,pass,age 40 on 2026-12-01; min_age 16
+APP-98719,wood,induction,fail,no IND-WOOD induction on record
+APP-98719,wood,availability,pass,Sat 09:00-11:30 Asia/Kolkata overlaps Sat 10:00-16:00 Asia/Kolkata (90 min)
+APP-98754,elec,area_open,pass,status open
+APP-98754,elec,age,pass,age 41 on 2026-12-01; min_age 12
+APP-98754,elec,induction,fail,no IND-ELEC induction on record
+APP-98754,elec,availability,pass,Mon 17:00-19:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (120 min)
+APP-98944,print3d,area_open,pass,status open
+APP-98944,print3d,age,pass,age 30 on 2026-12-01; min_age 12
+APP-98944,print3d,induction,pass,IND-PRINT completed 2026-04-04; valid until 2027-04-04
+APP-98944,print3d,availability,pass,Thu 15:30-18:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (120 min)
+APP-99001,print3d,area_open,pass,status open
+APP-99001,print3d,age,pass,age 44 on 2026-12-01; min_age 12
+APP-99001,print3d,induction,fail,no IND-PRINT induction on record
+APP-99001,print3d,availability,pass,Thu 16:30-18:30 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (120 min)
+APP-99048,print3d,area_open,pass,status open
+APP-99048,print3d,age,pass,age 21 on 2026-12-01; min_age 12
+APP-99048,print3d,induction,fail,no IND-PRINT induction on record
+APP-99048,print3d,availability,pass,Thu 16:30-19:00 Asia/Kolkata overlaps Thu 16:00-20:00 Asia/Kolkata (150 min)
+APP-99048,wood,area_open,pass,status open
+APP-99048,wood,age,pass,age 21 on 2026-12-01; min_age 16
+APP-99048,wood,induction,fail,no IND-WOOD induction on record
+APP-99048,wood,availability,pass,Tue 18:00-20:00 Asia/Kolkata overlaps Tue 18:00-21:00 Asia/Kolkata (120 min)
+APP-99196,elec,area_open,pass,status open
+APP-99196,elec,age,pass,age 45 on 2026-12-01; min_age 12
+APP-99196,elec,induction,fail,no IND-ELEC induction on record
+APP-99196,elec,availability,pass,Mon 16:30-18:30 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (90 min)
+APP-99248,elec,area_open,pass,status open
+APP-99248,elec,age,pass,age 38 on 2026-12-01; min_age 12
+APP-99248,elec,induction,pass,IND-ELEC completed 2026-04-03; valid until 2027-04-03
+APP-99248,elec,availability,pass,Sun 11:30-13:30 Asia/Kolkata overlaps Sun 11:00-15:00 Asia/Kolkata (120 min)
+APP-99362,print3d,area_open,pass,status open
+APP-99362,print3d,age,pass,age 47 on 2026-12-01; min_age 12
+APP-99362,print3d,induction,fail,no IND-PRINT induction on record
+APP-99362,print3d,availability,pass,Sat 10:00-13:00 Asia/Kolkata overlaps Sat 10:00-14:00 Asia/Kolkata (180 min)
+APP-99743,elec,area_open,pass,status open
+APP-99743,elec,age,pass,age 40 on 2026-12-01; min_age 12
+APP-99743,elec,induction,fail,no IND-ELEC induction on record
+APP-99743,elec,availability,pass,Mon 17:30-20:00 Asia/Kolkata overlaps Mon 17:00-20:00 Asia/Kolkata (150 min)
+APP-99743,metal,area_open,pass,status open
+APP-99743,metal,age,pass,age 40 on 2026-12-01; min_age 18
+APP-99743,metal,induction,fail,no IND-METAL induction on record
+APP-99743,metal,availability,pass,Fri 18:00-21:00 Asia/Kolkata overlaps Fri 18:00-21:00 Asia/Kolkata (180 min)

@@ -36,4 +36,9 @@ REJECTION_CODES = (
 )
 
 APPLICATIONS_FILENAME = "applications.jsonl"
+AREAS_FILENAME = "areas.json"
 REJECTED_FILENAME = "rejected.csv"
+SUPERSEDED_FILENAME = "superseded.csv"
+RULE_CHECKS_FILENAME = "rule_checks.csv"
+DRAFTS_FILENAME = "drafts.jsonl"
+APPLICATIONS_CURRENT_FILENAME = "applications_current.jsonl"
