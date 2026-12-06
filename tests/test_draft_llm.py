@@ -188,6 +188,16 @@ def test_load_config_reads_env_and_trims_trailing_slash(
     assert config.model == "test-model"
 
 
+def test_system_prompt_forbids_concerns_about_sensitive_traits() -> None:
+    application = make_application()
+
+    system, _ = build_prompt(application, [])
+
+    assert "criminal history" in system
+    assert "disability" in system
+    assert "Never raise concerns" in system
+
+
 def test_prompt_never_contains_personal_data() -> None:
     application = make_application()
 
@@ -272,6 +282,58 @@ def test_parse_handles_braces_inside_strings() -> None:
 def test_parse_rejects_non_object_replies(text: str) -> None:
     with pytest.raises(ValueError):
         parse_model_output(text)
+
+
+def test_rate_limit_uses_the_retry_delay_in_the_body(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    sleeps: list[float] = []
+    monkeypatch.setattr(draft_llm.time, "sleep", sleeps.append)
+    body = [
+        {
+            "error": {
+                "code": 429,
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                        "retryDelay": "7.5s",
+                    }
+                ],
+            }
+        }
+    ]
+    monkeypatch.setattr(
+        draft_llm.requests,
+        "post",
+        fake_post([FakeResponse(429, payload=body), reply(valid_draft_text())]),
+    )
+
+    result = build_llm_draft(make_application(), [], config=CONFIG)
+
+    assert result.draft is not None
+    assert sleeps == [7.5]
+
+
+def test_request_interval_spaces_calls(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clock = {"now": 100.0}
+    sleeps: list[float] = []
+
+    def fake_sleep(seconds: float) -> None:
+        """Record the wait and move the fake clock forward."""
+
+        sleeps.append(seconds)
+        clock["now"] += seconds
+
+    monkeypatch.setattr(draft_llm.time, "monotonic", lambda: clock["now"])
+    monkeypatch.setattr(draft_llm.time, "sleep", fake_sleep)
+    draft_llm.set_request_interval(4.5)
+
+    draft_llm._wait_for_turn()
+    draft_llm._wait_for_turn()
+
+    assert sleeps == [4.5]
 
 
 def test_rate_limit_is_retried_and_retry_after_is_honoured(

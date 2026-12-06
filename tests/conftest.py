@@ -19,3 +19,4 @@ def isolate_llm_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     for name in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY"):
         monkeypatch.delenv(name, raising=False)
     draft_llm.reset_stats()
+    draft_llm.set_request_interval(0.0)
