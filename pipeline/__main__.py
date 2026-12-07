@@ -86,6 +86,7 @@ def _draft_all(
     area_names: dict[str, str],
     workers: int,
     config: draft_llm.LLMConfig | None,
+    fallback_config: draft_llm.LLMConfig | None,
 ) -> list[dict[str, Any]]:
     """Draft every application in input order, logging progress to stderr.
 
@@ -112,6 +113,7 @@ def _draft_all(
             mode,
             area_names,
             config,
+            fallback_config,
         )
         with lock:
             drafts[index] = draft
@@ -193,13 +195,20 @@ def main(argv: list[str] | None = None) -> int:
     # Check the model settings before reading any data, so a missing key fails
     # fast instead of halfway through a long run.
     llm_config: draft_llm.LLMConfig | None = None
+    fallback_config: draft_llm.LLMConfig | None = None
     mode = "offline" if args.offline else "llm"
     if mode == "llm":
         try:
-            llm_config = draft_llm.load_llm_config()
+            llm_config, fallback_config = draft_llm.load_llm_configs()
         except draft_llm.LLMConfigError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
+        if fallback_config is not None:
+            print(
+                f"fallback LLM configured: {fallback_config.base_url} "
+                f"(model {fallback_config.model})",
+                file=sys.stderr,
+            )
 
     draft_llm.log_prompts = args.verbose
     draft_llm.set_request_interval(args.request_interval)
@@ -273,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
         area_names,
         args.workers,
         llm_config,
+        fallback_config,
     )
 
     rejected_rows = [

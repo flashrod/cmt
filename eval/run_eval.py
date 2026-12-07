@@ -93,7 +93,10 @@ def expected_needs_review(sample: dict[str, Any]) -> bool:
 
 
 def run_once(
-    samples: list[dict[str, Any]], mode: str
+    samples: list[dict[str, Any]],
+    mode: str,
+    config: draft_llm.LLMConfig | None = None,
+    fallback_config: draft_llm.LLMConfig | None = None,
 ) -> tuple[list[dict[str, Any]], list[float]]:
     """Draft every sample once in `mode`.
 
@@ -106,7 +109,10 @@ def run_once(
     for sample in samples:
         application = build_application(sample)
         start = time.perf_counter()
-        draft = draft_application(application, [], mode)
+        draft = draft_application(
+            application, [], mode, config=config,
+            fallback_config=fallback_config,
+        )
         elapsed = time.perf_counter() - start
         seconds.append(elapsed)
         drafts.append(
@@ -128,12 +134,19 @@ def run_mode(
     seconds across all runs and the LLM retry count (for LLM mode).
     """
 
+    config: draft_llm.LLMConfig | None = None
+    fallback_config: draft_llm.LLMConfig | None = None
+    if mode == "llm":
+        config, fallback_config = draft_llm.load_llm_configs()
+
     all_runs: list[dict[str, Any]] = []
     all_seconds: list[float] = []
     retries_before = draft_llm.STATS["retries"]
     fallbacks = 0
     for _ in range(runs):
-        run_drafts, run_seconds = run_once(samples, mode)
+        run_drafts, run_seconds = run_once(
+            samples, mode, config, fallback_config
+        )
         all_runs.append(run_drafts)
         all_seconds.extend(run_seconds)
         for item in run_drafts:
@@ -419,14 +432,12 @@ def stability(runs: list[list[dict[str, Any]]]) -> dict[str, Any]:
         flags = [bool(d.get("needs_review")) for d in drafts]
 
         # Average pairwise Jaccard across all run pairs for this sample.
-        pair_count = 0
         for i in range(len(runs)):
             for j in range(i + 1, len(runs)):
                 a = tag_sets_run[i]
                 b = tag_sets_run[j]
                 union = a | b
                 jaccards.append(1.0 if not union else len(a & b) / len(union))
-                pair_count += 1
 
         if len(set(tuple(sorted(s)) for s in tag_sets_run)) > 1:
             tags_changed += 1

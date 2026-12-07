@@ -22,12 +22,15 @@ def draft_application(
     mode: str,
     area_names: dict[str, str] | None = None,
     config: LLMConfig | None = None,
+    fallback_config: LLMConfig | None = None,
 ) -> dict[str, Any]:
     """Return one validated draft in `offline` or `llm` mode.
 
     `area_names` maps normalised area ids to display names from areas.json. It
     only affects wording; it never changes a rule result. `config` is optional
     and lets a caller reuse one resolved connection setting for many drafts.
+    `fallback_config` is an optional second endpoint used when the primary
+    fails; drafts from it still read `drafted_by: llm`.
     """
 
     if mode not in ("offline", "llm"):
@@ -36,7 +39,7 @@ def draft_application(
     try:
         if mode == "offline":
             return _offline_draft(application, checks, area_names)
-        return _llm_draft(application, checks, area_names, config)
+        return _llm_draft(application, checks, area_names, config, fallback_config)
     except Exception as exc:  # one bad application must not stop the run
         return _error_draft(application, exc)
 
@@ -64,15 +67,19 @@ def _llm_draft(
     checks: list[RuleCheck],
     area_names: dict[str, str] | None,
     config: LLMConfig | None,
+    fallback_config: LLMConfig | None,
 ) -> dict[str, Any]:
     """Draft with the model, falling back to offline when output is unusable.
 
-    The fallback keeps the run alive and says so in `review_reasons`. The
-    `drafted_by` field then reads `offline`, so a fallback is never presented
-    as model output.
+    Tries the primary endpoint, then the fallback endpoint (if configured),
+    before falling back to the offline drafter. The offline fallback keeps the
+    run alive and says so in `review_reasons`. The `drafted_by` field then
+    reads `offline`, so a fallback is never presented as model output.
     """
 
-    result = build_llm_draft(application, checks, area_names, config)
+    result = build_llm_draft(
+        application, checks, area_names, config, fallback_config
+    )
     if result.draft is None:
         draft = _offline_draft(application, checks, area_names)
         _append_reason(draft, result.reason or "llm_unusable_output")

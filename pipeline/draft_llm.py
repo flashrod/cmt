@@ -133,6 +133,39 @@ def load_llm_config() -> LLMConfig:
     return LLMConfig(base_url=base_url.rstrip("/"), model=model, api_key=api_key)
 
 
+def load_llm_configs() -> tuple[LLMConfig, LLMConfig | None]:
+    """Read primary and optional fallback LLM configs.
+
+    Primary comes from LLM_BASE_URL / LLM_MODEL / LLM_API_KEY.
+    Fallback comes from LLM_BASE_URL_2 / LLM_MODEL_2 / LLM_API_KEY_2 -- all
+    three must be set, otherwise no fallback is configured. The fallback is
+    used only when the primary endpoint is exhausted or unreachable; it never
+    replaces a successful primary draft.
+    """
+
+    primary = load_llm_config()
+
+    base2 = os.environ.get("LLM_BASE_URL_2", "").strip()
+    model2 = os.environ.get("LLM_MODEL_2", "").strip()
+    key2 = os.environ.get("LLM_API_KEY_2", "").strip()
+
+    fallback: LLMConfig | None = None
+    if base2 or model2 or key2:
+        if not (base2 and model2 and key2):
+            print(
+                "warning: incomplete fallback LLM config; "
+                "set LLM_BASE_URL_2, LLM_MODEL_2 and LLM_API_KEY_2 together, "
+                "or leave all three unset",
+                file=sys.stderr,
+            )
+        else:
+            fallback = LLMConfig(
+                base_url=base2.rstrip("/"), model=model2, api_key=key2
+            )
+
+    return primary, fallback
+
+
 def build_prompt(
     application: Application,
     checks: list[RuleCheck],
@@ -153,16 +186,59 @@ def build_llm_draft(
     checks: list[RuleCheck],
     area_names: dict[str, str] | None = None,
     config: LLMConfig | None = None,
+    fallback_config: LLMConfig | None = None,
     timeout: int = DEFAULT_TIMEOUT_SECONDS,
 ) -> LLMDraftResult:
     """Ask the model for one draft, retrying once with a JSON nudge.
 
-    Returns `LLMDraftResult` with `draft=None` and a short `reason` when no
-    usable JSON object could be obtained. The caller falls back to the
-    offline drafter in that case.
+    Tries the primary endpoint first. If it returns no usable draft, tries
+    the fallback endpoint (if configured). Returns `LLMDraftResult` with
+    `draft=None` and a short `reason` when no usable JSON object could be
+    obtained from either endpoint. The caller falls back to the offline
+    drafter in that case.
     """
 
     resolved = config or load_llm_config()
+
+    # Try the primary endpoint first.
+    result = _try_draft_single(
+        resolved, application, checks, area_names, timeout
+    )
+    if result.draft is not None:
+        return result
+
+    # Primary failed; try the fallback endpoint if configured.
+    if fallback_config is not None and fallback_config != resolved:
+        STATS["fallbacks"] += 1
+        fallback_result = _try_draft_single(
+            fallback_config, application, checks, area_names, timeout
+        )
+        if fallback_result.draft is not None:
+            # Mark that this draft came from the fallback endpoint.
+            return LLMDraftResult(
+                draft=fallback_result.draft,
+                model=fallback_result.model,
+                reason="llm_fallback_used",
+            )
+
+    # Both endpoints failed (or no fallback configured). Return the primary's
+    # failure reason so the caller knows why.
+    return result
+
+
+def _try_draft_single(
+    config: LLMConfig,
+    application: Application,
+    checks: list[RuleCheck],
+    area_names: dict[str, str] | None,
+    timeout: int,
+) -> LLMDraftResult:
+    """Attempt one draft against a single LLM endpoint.
+
+    Returns `LLMDraftResult` with `draft=None` and a reason when the endpoint
+    is unreachable, rate-limited, or returns unusable output after retries.
+    """
+
     system, user = build_prompt(application, checks, area_names)
     messages: list[dict[str, str]] = [
         {"role": "system", "content": system},
@@ -173,15 +249,15 @@ def build_llm_draft(
         print(f"[prompt] {user}", file=sys.stderr)
 
     try:
-        text = _request(config=resolved, messages=messages, timeout=timeout)
+        text = _request(config=config, messages=messages, timeout=timeout)
     except LLMRequestError:
         return LLMDraftResult(
-            draft=None, model=resolved.model, reason="llm_request_failed"
+            draft=None, model=config.model, reason="llm_request_failed"
         )
 
     try:
         return LLMDraftResult(
-            draft=parse_model_output(text), model=resolved.model
+            draft=parse_model_output(text), model=config.model
         )
     except ValueError:
         STATS["parse_retries"] += 1
@@ -200,20 +276,20 @@ def build_llm_draft(
         }
     ]
     try:
-        text = _request(config=resolved, messages=nudged, timeout=timeout)
+        text = _request(config=config, messages=nudged, timeout=timeout)
     except LLMRequestError:
         return LLMDraftResult(
-            draft=None, model=resolved.model, reason="llm_request_failed"
+            draft=None, model=config.model, reason="llm_request_failed"
         )
 
     try:
         return LLMDraftResult(
-            draft=parse_model_output(text), model=resolved.model
+            draft=parse_model_output(text), model=config.model
         )
     except ValueError:
         STATS["fallbacks"] += 1
         return LLMDraftResult(
-            draft=None, model=resolved.model, reason="llm_unusable_output"
+            draft=None, model=config.model, reason="llm_unusable_output"
         )
 
 

@@ -46,6 +46,19 @@ fill it in. Never commit `.env`.
 | `LLM_MODEL` | Model name to request |
 | `LLM_API_KEY` | API key for that endpoint |
 
+### Optional fallback endpoint
+
+| Name | Purpose |
+|---|---|
+| `LLM_BASE_URL_2` | Base URL of a second OpenAI-compatible API (for example Groq) |
+| `LLM_MODEL_2` | Model name to request from the fallback |
+| `LLM_API_KEY_2` | API key for the fallback endpoint |
+
+All three must be set together; if any are missing, no fallback is configured.
+When the primary endpoint is rate-limited or unreachable, the pipeline
+automatically retries on the fallback before falling back to the offline
+drafter.
+
 Offline mode needs no key and makes no network calls.
 
 ## Commands

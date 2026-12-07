@@ -27,6 +27,10 @@ stage tags rather than strict semantic versions.
   rate limit is waited out rather than exhausted.
 - Each free-text field is capped at 4,000 characters in the prompt, after a
   50,000-character spam field made the model return truncated JSON.
+- Optional fallback endpoint (`LLM_BASE_URL_2`, `LLM_MODEL_2`,
+  `LLM_API_KEY_2`): when the primary endpoint is rate-limited or unreachable,
+  the same draft is retried once against the fallback before falling back to
+  the offline drafter.
 - Tests for the model client with a fake endpoint: fences, think blocks,
   surrounding text, invalid JSON, 429 with `Retry-After`, timeouts, 400 on
   `response_format`, 401, injected delimiters, invalid tags, fake quotes, and

@@ -172,6 +172,17 @@ JSON" nudge; after that the run falls back to the offline draft with
 `llm_request_failed`. Both fallbacks set `drafted_by: offline`, so a fallback is
 never presented as model output.
 
+### Fallback endpoint
+
+An optional second endpoint can be configured with `LLM_BASE_URL_2`,
+`LLM_MODEL_2` and `LLM_API_KEY_2` (all three required). When the primary
+endpoint fails after retries, the same draft is retried once against the
+fallback. If the fallback succeeds, `drafted_by` remains `llm` and `model`
+records the fallback model name; `review_reasons` includes
+`llm_fallback_used`. If both endpoints fail, the run falls back to the offline
+drafter with `llm_request_failed`. The fallback is never used when the primary
+succeeds.
+
 The first full run used 353 requests in seven minutes and produced 66 offline
 fallbacks: the endpoint allows 15 requests per minute on the free tier, and the
 old 1 s/2 s backoff was far shorter than the `retryDelay` it returned.

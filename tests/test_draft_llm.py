@@ -188,6 +188,124 @@ def test_load_config_reads_env_and_trims_trailing_slash(
     assert config.model == "test-model"
 
 
+def test_load_configs_primary_only_when_no_fallback_vars(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "https://primary.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "primary-model")
+    monkeypatch.setenv("LLM_API_KEY", "sk-primary")
+
+    primary, fallback = draft_llm.load_llm_configs()
+
+    assert primary.base_url == "https://primary.test/v1"
+    assert primary.model == "primary-model"
+    assert fallback is None
+
+
+def test_load_configs_primary_and_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "https://primary.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "primary-model")
+    monkeypatch.setenv("LLM_API_KEY", "sk-primary")
+    monkeypatch.setenv("LLM_BASE_URL_2", "https://fallback.test/v1")
+    monkeypatch.setenv("LLM_MODEL_2", "fallback-model")
+    monkeypatch.setenv("LLM_API_KEY_2", "sk-fallback")
+
+    primary, fallback = draft_llm.load_llm_configs()
+
+    assert primary.base_url == "https://primary.test/v1"
+    assert primary.model == "primary-model"
+    assert fallback is not None
+    assert fallback.base_url == "https://fallback.test/v1"
+    assert fallback.model == "fallback-model"
+
+
+def test_load_configs_incomplete_fallback_warns_and_returns_none(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setenv("LLM_BASE_URL", "https://primary.test/v1")
+    monkeypatch.setenv("LLM_MODEL", "primary-model")
+    monkeypatch.setenv("LLM_API_KEY", "sk-primary")
+    monkeypatch.setenv("LLM_BASE_URL_2", "https://fallback.test/v1")
+    # LLM_MODEL_2 and LLM_API_KEY_2 are unset -> incomplete
+
+    primary, fallback = draft_llm.load_llm_configs()
+
+    assert fallback is None
+    captured = capsys.readouterr()
+    assert "incomplete fallback LLM config" in captured.err
+
+
+def test_build_llm_draft_falls_back_to_secondary_endpoint(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    primary_calls = 0
+    fallback_calls = 0
+
+    def fake_post(url, **kwargs):
+        nonlocal primary_calls, fallback_calls
+        if "primary" in url:
+            primary_calls += 1
+            return FakeResponse(429)  # primary is rate-limited
+        fallback_calls += 1
+        return reply(valid_draft_text())
+
+    monkeypatch.setattr(draft_llm.requests, "post", fake_post)
+    monkeypatch.setattr(draft_llm.time, "sleep", lambda seconds: None)
+
+    primary = LLMConfig(
+        base_url="https://primary.test/v1",
+        model="primary-model",
+        api_key="sk-primary",
+    )
+    fallback = LLMConfig(
+        base_url="https://fallback.test/v1",
+        model="fallback-model",
+        api_key="sk-fallback",
+    )
+
+    result = build_llm_draft(
+        make_application(), [], config=primary, fallback_config=fallback
+    )
+
+    assert result.draft is not None
+    assert result.model == "fallback-model"
+    assert primary_calls >= 1
+    assert fallback_calls >= 1
+
+
+def test_build_llm_draft_both_endpoints_fail(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def fake_post(url, **kwargs):
+        if "primary" in url:
+            return FakeResponse(429)
+        return FakeResponse(429)
+
+    monkeypatch.setattr(draft_llm.requests, "post", fake_post)
+    monkeypatch.setattr(draft_llm.time, "sleep", lambda seconds: None)
+
+    primary = LLMConfig(
+        base_url="https://primary.test/v1",
+        model="primary-model",
+        api_key="sk-primary",
+    )
+    fallback = LLMConfig(
+        base_url="https://fallback.test/v1",
+        model="fallback-model",
+        api_key="sk-fallback",
+    )
+
+    result = build_llm_draft(
+        make_application(), [], config=primary, fallback_config=fallback
+    )
+
+    assert result.draft is None
+    assert result.reason == "llm_request_failed"
+
+
 def test_very_long_field_is_capped_before_sending() -> None:
     application = make_application(experience="LED " * 5000)
 
