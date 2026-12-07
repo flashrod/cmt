@@ -203,3 +203,15 @@ eval.md; the committed output/ stays the verified model run (204 llm / 1
 offline). The screen recording link could not be added because no browser
 recording tool is available in this environment; the one-command start command
 lets a reviewer reproduce the UI locally.
+
+### 24. Automatic LLM fallback endpoint
+
+Added optional fallback endpoint support (`LLM_BASE_URL_2` / `LLM_MODEL_2` /
+`LLM_API_KEY_2`). When the primary endpoint is rate-limited or unreachable, the
+pipeline retries once against the fallback before falling back to the offline
+drafter. Drafts from the fallback still read `drafted_by: llm` with the fallback
+model name in `model` and `llm_fallback_used` in `review_reasons`. Added 5 tests
+covering config loading (primary only, primary + fallback, incomplete fallback)
+and end-to-end fallback behavior (primary 429 → fallback success; both fail →
+offline). This adds optional env vars beyond the spec's three required ones;
+they are completely optional and no fallback is configured when unset.
